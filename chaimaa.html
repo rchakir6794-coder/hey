@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Trano</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff;
+        }
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 50px 8%;
+            gap: 50px;
+        }
+
+        /* Grand cadre */
+        .app-section {
+            width: 90%;
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            gap: 60px;
+
+            background: #ffffff;
+            border-radius: 30px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.10);
+        }
+
+        /* Partie QR Code */
+        .qr-card {
+            width: 300px;
+            padding: 25px;
+
+            text-align: center;
+            border: 2px solid #123b75;
+            border-radius: 25px;
+        }
+
+        .qr-card h2 {
+            color: #1d3b66;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        /* QR Code */
+        .qr-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: auto;
+            overflow: hidden;
+        }
+
+        .qr-image {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* Scan animation */
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+
+            background: #e04e4e;
+            box-shadow: 0 0 15px #f96b6b;
+
+            animation: scan 2s linear infinite alternate;
+        }
+
+        @keyframes scan {
+            from {
+                top: 0;
+            }
+
+            to {
+                top: 98%;
+            }
+        }
+
+        .scan-text {
+            color: #123b75;
+            margin-top: 20px;
+            font-size: 16px;
+        }
+
+        /* Partie droite */
+        .app-info {
+            flex: 1;
+        }
+
+        .app-info h1 {
+            color: #1d3b66;
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+
+        .description {
+            color: #666;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .features {
+            list-style: none;
+            padding: 0;
+            margin-top: 30px;
+        }
+
+        .features li {
+            margin-bottom: 22px;
+            font-size: 19px;
+            color: #123b75;
+        }
+
+        /* Boutons */
+        .store-btn {
+            background: #f96b6b;
+            color: white;
+            padding: 14px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .store-btn:hover {
+            background: #e04e4e;
+            cursor: pointer;
+        }
+
+
+        .store-buttons span {
+            background: #111;
+            color: white;
+            padding: 14px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .app-section {
+                flex-direction: column;
+                paddingFF: 25px;
+                gap: 35px;
+            }
+
+            .app-info h1 {
+                font-size: 28px;
+            }
+
+            .qr-card {
+                max-width: 100%;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <section class="app-section">
+
+        <div class="qr-card">
+
+            <h2>Trano</h2>
+
+            <p class="subtitle">Votre billet électronique</p>
+
+            <div class="qr-container">
+                <img src="c:\Users\Administrator\AppData\Local\Packages\5319275A.WhatsAppDesktop_cv1g1gvanyjgm\LocalState\sessions\554ED79E4BF3093098801ABE878F90BE0D607F22\transfers\2026-49\index0.png"
+                    alt="QR Code" class="qr-image">
+
+                <div class="scan-line"></div>
+            </div>
+
+            <p class="scan-text">
+                Scannez votre QR Code
+            </p>
+
+        </div>
+
+        <div class="app-info">
+
+            <h1>Notre application gratuite</h1>
+
+            <p class="description">
+                Découvrez Trano, votre solution simple
+                pour réserver et organiser vos voyages en train.
+            </p>
+
+            <ul class="features">
+                <li>▦ &nbsp; Billets électroniques</li>
+                <li>◉ &nbsp; Réservation facile</li>
+                <li>◷ &nbsp; Info-trafic en temps réel</li>
+            </ul>
+
+            <div class="store-buttons">
+
+                <a href="https://www.apple.com/app-store/" target="_blank" class="store-btn">
+                     App Store
+                </a>
+
+                <a href="https://play.google.com/store" target="_blank" class="store-btn">
+                    ▶ Google Play
+                </a>
+
+            </div>
+        </div>
+
+    </section>
+
+
+    </div>
+
+    </section>
+
+</body>
+
+</html>

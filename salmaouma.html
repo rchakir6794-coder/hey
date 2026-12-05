@@ -196,6 +196,7 @@
             left: 25px;
         }
 
+
         #calendrier {
             display: none;
             position: absolute;
@@ -399,7 +400,6 @@
             padding: 16px;
             color: #7c86a8;
         }
-
 
 
         @keyframes flottementDoux {
@@ -813,7 +813,6 @@
             right: -20px;
         }
 
-        /* ================= OVERLAY & MODALES ================= */
 
         .overlay {
             display: none;
@@ -1099,7 +1098,7 @@
             font-weight: bold;
         }
 
-        /* ================= RESPONSIVE ================= */
+     
         @media screen and (max-width: 950px) {
             .trano-offres-container {
                 flex-direction: column;
@@ -1159,7 +1158,6 @@
             }
         }
 
-        /* ================= STYLE RÉCAPITULATIF & PAIEMENT ================= */
         .recap-details {
             background-color: #f1f5f9;
             border-radius: 16px;
@@ -1342,7 +1340,6 @@
 
     <div id="resultats"></div>
 
-
     <section class="trano-offres-container">
         <img src="seConnecter.jfif" alt="" class="bg-live-container">
         <section class="trano-offres-text">
@@ -1412,6 +1409,7 @@
             <button type="button" class="fleche-slider next">&rsaquo;</button>
         </div>
     </section>
+
 
     <div class="overlay" id="modalOverlay">
         <div class="modal-box">
@@ -1840,9 +1838,7 @@
             return html;
         }
 
-        /* =====================================================
-                   RÉCAPITULATIF & PAIEMENT VISA
-                   ===================================================== */
+
         function reserver(sens, i) {
             var t = resultatsTrains[sens][i];
             var nb = parseInt(selVoyageurs.value, 10);
@@ -1861,7 +1857,7 @@
             document.getElementById('modal-reservation').style.display = 'flex';
         }
 
-        // Fermeture de la modale de récapitulatif
+
         document.getElementById('fermer-modal-res').onclick = function () {
             document.getElementById('modal-reservation').style.display = 'none';
         };
@@ -1872,7 +1868,7 @@
             }
         };
 
-        // Ouvrir la fenêtre de paiement Visa et réinitialiser l'état
+
         document.getElementById('btn-confirmer-billet').onclick = function () {
             var prixAffiche = document.getElementById('recap-prix').textContent;
 
@@ -1886,24 +1882,23 @@
             document.getElementById('modal-paiement').style.display = 'flex';
         };
 
-        // Bouton "Retour" vers le récapitulatif
+
         document.getElementById('retour-recap').onclick = function () {
             document.getElementById('modal-paiement').style.display = 'none';
             document.getElementById('modal-reservation').style.display = 'flex';
         };
 
-        // Formatage automatique du numéro de carte (4 chiffres par bloc)
+
         document.getElementById('visa-num').oninput = function () {
             this.value = this.value.replace(/\D/g, '').replace(/(.{4})/g, '$1 ').trim();
         };
 
-        // Formatage automatique de la date (MM/AA) et masquage de l'erreur
         document.getElementById('visa-exp').oninput = function () {
             this.value = this.value.replace(/\D/g, '').replace(/^(\d{2})(\d)/, '$1/$2');
             document.getElementById('erreur-visa').style.display = 'none';
         };
 
-        // Validation du formulaire Visa avec contrôle de la date d'expiration
+
         document.getElementById('form-visa').onsubmit = function (e) {
             e.preventDefault();
 
@@ -1941,7 +1936,7 @@
             document.getElementById('confirmation-paiement').style.display = 'block';
         };
 
-        // Fermeture de la modale de paiement
+   
         document.getElementById('fermer-modal-paie').onclick =
             document.getElementById('btn-terminer-paie').onclick = function () {
                 document.getElementById('modal-paiement').style.display = 'none';

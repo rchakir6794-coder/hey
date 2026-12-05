@@ -15,7 +15,7 @@
             --trano-fond: #f0f1f5;
         }
 
-        /* ================= PAGE ================= */
+
         * {
             box-sizing: border-box;
         }
@@ -26,7 +26,6 @@
             background-color: #f0f1f5;
         }
 
-        /* ================= CARTE DE RECHERCHE (OUMAIMA) ================= */
         .carte-recherche {
             position: relative;
             width: 92%;
@@ -197,7 +196,6 @@
             left: 25px;
         }
 
-        /* ================= CALENDRIER ================= */
         #calendrier {
             display: none;
             position: absolute;
@@ -263,12 +261,14 @@
         }
 
         .jour {
-            width: 46px;
-            height: 50px;
+            width: 44px;
+            height: 44px;
             margin: 0 auto;
-            padding-top: 6px;
-            border-radius: 23px;
-            font-size: 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 16px;
             color: #0f2a6b;
         }
 
@@ -320,7 +320,7 @@
             text-decoration: underline;
         }
 
-        /* ================= RESULTATS ================= */
+
         #resultats {
             width: 92%;
             max-width: 1200px;
@@ -400,11 +400,15 @@
             color: #7c86a8;
         }
 
-        /* ================= OFFRES TRANO (SALMA) ================= */
+
+
         @keyframes flottementDoux {
-            0%, 100% {
+
+            0%,
+            100% {
                 transform: translateY(0px);
             }
+
             50% {
                 transform: translateY(-6px);
             }
@@ -414,9 +418,11 @@
             0% {
                 transform: scale(1.1) translate(0px, 0px);
             }
+
             50% {
                 transform: scale(1.18) translate(-18px, -6px);
             }
+
             100% {
                 transform: scale(1.1) translate(0px, 0px);
             }
@@ -426,9 +432,11 @@
             0% {
                 transform: scale(1.08) translate(0px, 0px);
             }
+
             50% {
                 transform: scale(1.15) translate(-12px, -4px);
             }
+
             100% {
                 transform: scale(1.08) translate(0px, 0px);
             }
@@ -457,7 +465,8 @@
             height: 100%;
             object-fit: cover;
             object-position: center 48%;
-            opacity: 0.65;
+            opacity: 2;
+            filter: brightness(1.08);
             z-index: 0;
             pointer-events: none;
             animation: trajetContainer 9s ease-in-out infinite;
@@ -467,7 +476,7 @@
             content: "";
             position: absolute;
             inset: 0;
-            background: linear-gradient(90deg, rgba(238, 244, 251, 0.80) 32%, rgba(219, 234, 254, 0.15) 100%);
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.65) 28%, rgba(255, 255, 255, 0.08) 100%);
             z-index: 1;
             pointer-events: none;
         }
@@ -556,7 +565,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 8px 20px rgba(29, 59, 102, 0.12);
+            box-shadow: 0 8px 20px rgba(29, 59, 102, 1);
             transition: transform 0.3s ease;
             overflow: hidden;
         }
@@ -746,26 +755,26 @@
             transition: all 0.25s ease;
         }
 
-        #s1:checked ~ .slides {
+        #s1:checked~.slides {
             transform: translateX(0px);
         }
 
-        #s2:checked ~ .slides {
+        #s2:checked~.slides {
             transform: translateX(-396px);
         }
 
-        #s3:checked ~ .slides {
+        #s3:checked~.slides {
             transform: translateX(-792px);
         }
 
-        #s4:checked ~ .slides {
+        #s4:checked~.slides {
             transform: translateX(-1188px);
         }
 
-        #s1:checked ~ .la label[for="s1"],
-        #s2:checked ~ .la label[for="s2"],
-        #s3:checked ~ .la label[for="s3"],
-        #s4:checked ~ .la label[for="s4"] {
+        #s1:checked~.la label[for="s1"],
+        #s2:checked~.la label[for="s2"],
+        #s3:checked~.la label[for="s3"],
+        #s4:checked~.la label[for="s4"] {
             background-color: var(--trano-bleu-fonce);
             transform: scale(1.25);
         }
@@ -805,6 +814,7 @@
         }
 
         /* ================= OVERLAY & MODALES ================= */
+
         .overlay {
             display: none;
             position: fixed;
@@ -858,7 +868,7 @@
         .modal-left p {
             font-size: 14px;
             line-height: 1.55;
-            color: #475569;
+            color: #e04e4e;
         }
 
         .modal-simple a,
@@ -890,6 +900,48 @@
             display: flex;
             flex-direction: column;
             gap: 12px;
+        }
+
+        .modal-titre-res {
+            margin: 8px 0 16px;
+        }
+
+        .modal-paiement-box {
+            text-align: left;
+        }
+
+        .modal-titre-paie {
+            margin: 6px 0 14px;
+        }
+
+        .erreur-visa {
+            display: none;
+            color: #c94a53;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 4px 0 10px;
+        }
+
+        .confirmation-paiement {
+            display: none;
+            text-align: center;
+            padding: 15px 0;
+        }
+
+        .confirmation-paiement h3 {
+            margin: 10px 0 6px;
+        }
+
+        .confirmation-paiement p {
+            font-size: 14px;
+            color: #475569;
+            margin-bottom: 18px;
+        }
+
+        .modal-legal-scroll {
+            text-align: left;
+            max-height: 70vh;
+            overflow-y: auto;
         }
 
         .tag-parrain {
@@ -1066,6 +1118,7 @@
         }
 
         @media screen and (max-width: 800px) {
+
             .ligne,
             .barre {
                 flex-direction: column;
@@ -1105,12 +1158,128 @@
                 gap: 10px;
             }
         }
+
+        /* ================= STYLE RÉCAPITULATIF & PAIEMENT ================= */
+        .recap-details {
+            background-color: #f1f5f9;
+            border-radius: 16px;
+            padding: 16px 20px;
+            margin-bottom: 18px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .recap-ligne {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            color: #475569;
+            border-bottom: 1px dashed #cbd5e1;
+            padding-bottom: 8px;
+        }
+
+        .recap-ligne:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .recap-ligne strong {
+            color: var(--trano-bleu-fonce);
+            font-weight: 700;
+        }
+
+        .recap-ligne.total {
+            margin-top: 4px;
+            font-size: 16px;
+        }
+
+        .recap-ligne.total strong {
+            color: #c94a53;
+            font-size: 20px;
+        }
+
+        .option-visa {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            background-color: #eef4fb;
+            border: 2px solid var(--trano-bleu-fonce);
+            border-radius: 12px;
+            font-weight: 700;
+            color: var(--trano-bleu-fonce);
+            font-size: 14px;
+        }
+
+        .visa-gauche {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .radio-visa {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 5px solid var(--trano-bleu-fonce);
+            background-color: #ffffff;
+            box-sizing: border-box;
+        }
+
+        .badge-visa {
+            background-color: #1a1f71;
+            color: #ffffff;
+            font-style: italic;
+            font-weight: 900;
+            font-size: 13px;
+            letter-spacing: 1px;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .label-paie {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--trano-bleu-fonce);
+            margin-top: 8px;
+        }
+
+        #form-visa .input-auth {
+            margin: 5px 0 10px;
+        }
+
+        .ligne-visa {
+            display: flex;
+            gap: 12px;
+        }
+
+        .ligne-visa>div {
+            flex: 1;
+        }
+
+        .icone-succes {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto;
+            border-radius: 50%;
+            background-color: var(--trano-vert);
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
     </style>
 </head>
 
 <body>
 
-    <!-- ================= RECHERCHE ================= -->
     <div class="carte-recherche" id="carte">
         <div class="ligne">
             <div class="barre">
@@ -1173,12 +1342,13 @@
 
     <div id="resultats"></div>
 
-    <!-- ================= OFFRES TRANO ================= -->
+
     <section class="trano-offres-container">
-        <img src="container.jfif" alt="" class="bg-live-container">
+        <img src="seConnecter.jfif" alt="" class="bg-live-container">
         <section class="trano-offres-text">
             <h3>Offres Trano</h3>
-            <p>Découvrez des offres Trano exclusives avec des prix avantageux sur vos billets de <strong>train au Maroc</strong>, sans bouger de chez vous !</p>
+            <p>Découvrez des offres Trano exclusives avec des prix avantageux sur vos billets de <strong>train au
+                    Maroc</strong>, sans bouger de chez vous !</p>
         </section>
 
         <div class="slider-wrapper">
@@ -1243,7 +1413,6 @@
         </div>
     </section>
 
-    <!-- ================= OVERLAY MODALES ================= -->
     <div class="overlay" id="modalOverlay">
         <div class="modal-box">
             <button type="button" class="modal-close" id="btnClose">&times;</button>
@@ -1251,10 +1420,94 @@
         </div>
     </div>
 
+
+    <div class="overlay" id="modal-reservation">
+        <div class="modal-box modal-simple">
+            <button type="button" class="modal-close" id="fermer-modal-res">&times;</button>
+
+            <span class="tag-parrain">RÉCAPITULATIF DE SÉLECTION</span>
+            <h3 class="modal-titre-res">Votre billet Trano</h3>
+
+            <div class="recap-details">
+                <div class="recap-ligne">
+                    <span>Train :</span>
+                    <strong id="recap-type">Train rapide</strong>
+                </div>
+                <div class="recap-ligne">
+                    <span>Trajet :</span>
+                    <strong id="recap-trajet">Marrakech &rarr; Casablanca</strong>
+                </div>
+                <div class="recap-ligne">
+                    <span>Date &amp; Heure :</span>
+                    <strong id="recap-date">sam. 05 déc. à 06:30</strong>
+                </div>
+                <div class="recap-ligne">
+                    <span>Passagers :</span>
+                    <strong id="recap-passagers">1 voyageur • 2ème classe</strong>
+                </div>
+                <div class="recap-ligne total">
+                    <span>Prix total :</span>
+                    <strong id="recap-prix">95 MAD</strong>
+                </div>
+            </div>
+
+            <button type="button" class="btn-corail" id="btn-confirmer-billet">Continuer vers le paiement</button>
+        </div>
+    </div>
+
+    <div class="overlay" id="modal-paiement">
+        <div class="modal-box modal-simple modal-paiement-box">
+            <button type="button" class="modal-close" id="fermer-modal-paie">&times;</button>
+            <button type="button" class="btn-retour" id="retour-recap">&larr; Retour</button>
+
+            <span class="tag-parrain">PAIEMENT SÉCURISÉ</span>
+            <h3 class="modal-titre-paie">Régler votre billet</h3>
+
+            <div class="option-visa">
+                <div class="visa-gauche">
+                    <span class="radio-visa"></span>
+                    <span>Carte bancaire</span>
+                </div>
+                <span class="badge-visa">VISA</span>
+            </div>
+
+            <form id="form-visa">
+                <label class="label-paie">Nom du titulaire</label>
+                <input type="text" class="input-auth" id="visa-nom" placeholder="Ex: SALMA BENALI" required>
+
+                <label class="label-paie">Numéro de carte Visa</label>
+                <input type="text" class="input-auth" id="visa-num" placeholder="4532 •••• •••• ••••" maxlength="19"
+                    required>
+
+                <div class="ligne-visa">
+                    <div>
+                        <label class="label-paie">Expiration</label>
+                        <input type="text" class="input-auth" id="visa-exp" placeholder="MM/AA" maxlength="5" required>
+                    </div>
+                    <div>
+                        <label class="label-paie">CVV</label>
+                        <input type="password" class="input-auth" id="visa-cvv" placeholder="123" maxlength="3"
+                            required>
+                    </div>
+                </div>
+
+                <p id="erreur-visa" class="erreur-visa"></p>
+                <button type="submit" class="btn-corail" id="btn-payer-visa">Payer 95 MAD</button>
+            </form>
+
+            <div id="confirmation-paiement" class="confirmation-paiement">
+                <div class="icone-succes">&#10003;</div>
+                <h3>Paiement validé !</h3>
+                <p>
+                    Votre billet Trano a bien été réservé avec votre carte Visa. Bon voyage !
+                </p>
+                <button type="button" class="btn-corail" id="btn-terminer-paie">Fermer</button>
+            </div>
+        </div>
+    </div>
+
     <script>
-        /* =====================================================
-           PARTIE 1 : RECHERCHE & CALENDRIER (OUMAIMA)
-           ===================================================== */
+
         var moisNoms = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin",
             "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"];
         var moisCourts = ["janv.", "févr.", "mars", "avr.", "mai", "juin",
@@ -1425,11 +1678,7 @@
                     } else if (dateRetour != "" && dateTxt > dateAller && dateTxt < dateRetour) {
                         classe += " entre";
                     }
-                    var prix = "";
-                    if (route != null) {
-                        prix = "<span class='prix-jour'>" + route.prix + " MAD</span>";
-                    }
-                    html += "<td><div class='" + classe + " libre' onclick='choisir(" + annee + "," + mois + "," + j + ")'>" + j + prix + "</div></td>";
+                    html += "<td><div class='" + classe + " libre' onclick='choisir(" + annee + "," + mois + "," + j + ")'>" + j + "</div></td>";
                 }
                 colonne++;
             }
@@ -1591,12 +1840,118 @@
             return html;
         }
 
+        /* =====================================================
+                   RÉCAPITULATIF & PAIEMENT VISA
+                   ===================================================== */
         function reserver(sens, i) {
             var t = resultatsTrains[sens][i];
-            alert("Train choisi : " + t.type + "\n" +
-                t.dep + " vers " + t.arr + "\n" +
-                versAffichage(t.date) + " à " + t.heureDep);
+            var nb = parseInt(selVoyageurs.value, 10);
+            var classeVal = selClasse.value;
+            var nbVoyageursTxt = selVoyageurs.selectedOptions[0].text;
+            var classeTxt = selClasse.selectedOptions[0].text;
+
+            var prixTotal = ((classeVal == "1") ? t.prix1 : t.prix2) * nb;
+
+            document.getElementById('recap-type').textContent = t.type;
+            document.getElementById('recap-trajet').textContent = t.dep + " → " + t.arr;
+            document.getElementById('recap-date').textContent = versAffichage(t.date) + " à " + t.heureDep;
+            document.getElementById('recap-passagers').textContent = nbVoyageursTxt + " • " + classeTxt;
+            document.getElementById('recap-prix').textContent = prixTotal + " MAD";
+
+            document.getElementById('modal-reservation').style.display = 'flex';
         }
+
+        // Fermeture de la modale de récapitulatif
+        document.getElementById('fermer-modal-res').onclick = function () {
+            document.getElementById('modal-reservation').style.display = 'none';
+        };
+
+        document.getElementById('modal-reservation').onclick = function (e) {
+            if (e.target === this) {
+                this.style.display = 'none';
+            }
+        };
+
+        // Ouvrir la fenêtre de paiement Visa et réinitialiser l'état
+        document.getElementById('btn-confirmer-billet').onclick = function () {
+            var prixAffiche = document.getElementById('recap-prix').textContent;
+
+            document.getElementById('form-visa').style.display = 'block';
+            document.getElementById('form-visa').reset();
+            document.getElementById('erreur-visa').style.display = 'none';
+            document.getElementById('confirmation-paiement').style.display = 'none';
+            document.getElementById('btn-payer-visa').textContent = "Payer " + prixAffiche;
+
+            document.getElementById('modal-reservation').style.display = 'none';
+            document.getElementById('modal-paiement').style.display = 'flex';
+        };
+
+        // Bouton "Retour" vers le récapitulatif
+        document.getElementById('retour-recap').onclick = function () {
+            document.getElementById('modal-paiement').style.display = 'none';
+            document.getElementById('modal-reservation').style.display = 'flex';
+        };
+
+        // Formatage automatique du numéro de carte (4 chiffres par bloc)
+        document.getElementById('visa-num').oninput = function () {
+            this.value = this.value.replace(/\D/g, '').replace(/(.{4})/g, '$1 ').trim();
+        };
+
+        // Formatage automatique de la date (MM/AA) et masquage de l'erreur
+        document.getElementById('visa-exp').oninput = function () {
+            this.value = this.value.replace(/\D/g, '').replace(/^(\d{2})(\d)/, '$1/$2');
+            document.getElementById('erreur-visa').style.display = 'none';
+        };
+
+        // Validation du formulaire Visa avec contrôle de la date d'expiration
+        document.getElementById('form-visa').onsubmit = function (e) {
+            e.preventDefault();
+
+            var exp = document.getElementById('visa-exp').value;
+            var msgErreur = document.getElementById('erreur-visa');
+            var parties = exp.split('/');
+
+            if (parties.length !== 2 || parties[0].length !== 2 || parties[1].length !== 2) {
+                msgErreur.textContent = "Format invalide. Utilisez MM/AA (ex: 08/28).";
+                msgErreur.style.display = 'block';
+                return;
+            }
+
+            var mois = parseInt(parties[0], 10);
+            var annee = 2000 + parseInt(parties[1], 10);
+
+            if (mois < 1 || mois > 12) {
+                msgErreur.textContent = "Le mois d'expiration doit être compris entre 01 et 12.";
+                msgErreur.style.display = 'block';
+                return;
+            }
+
+            var aujourdhui = new Date();
+            var anneeActuelle = aujourdhui.getFullYear();
+            var moisActuel = aujourdhui.getMonth() + 1;
+
+            if (annee < anneeActuelle || (annee === anneeActuelle && mois < moisActuel)) {
+                msgErreur.textContent = "Cette carte bancaire est expirée. Veuillez saisir une date valide.";
+                msgErreur.style.display = 'block';
+                return;
+            }
+
+            msgErreur.style.display = 'none';
+            this.style.display = 'none';
+            document.getElementById('confirmation-paiement').style.display = 'block';
+        };
+
+        // Fermeture de la modale de paiement
+        document.getElementById('fermer-modal-paie').onclick =
+            document.getElementById('btn-terminer-paie').onclick = function () {
+                document.getElementById('modal-paiement').style.display = 'none';
+            };
+
+        document.getElementById('modal-paiement').onclick = function (e) {
+            if (e.target === this) {
+                this.style.display = 'none';
+            }
+        };
 
         function rechercher() {
             if (champDepart.value == champArrivee.value) {
@@ -1640,9 +1995,6 @@
             }
         });
 
-        /* =====================================================
-           PARTIE 2 : SLIDER OFFRES & MODALES (SALMA)
-           ===================================================== */
         const btnprev = document.querySelector('.prev');
         const btnnext = document.querySelector('.next');
         const radios = document.querySelectorAll('input[name="slider"]');

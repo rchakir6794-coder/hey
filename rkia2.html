@@ -24,7 +24,6 @@
             padding: 0;
         }
 
-        /* Style de la carte des réservations */
         .ticket-list {
             display: flex;
             flex-direction: column;
@@ -802,7 +801,6 @@
             font-size: 16px;
         }
 
-        /* Partie droite */
         .app-info {
             flex: 1;
         }
@@ -831,7 +829,6 @@
             color: #123b75;
         }
 
-        /* Boutons */
         .store-btn {
             background: #f96b6b;
             color: white;
@@ -902,9 +899,9 @@
 
 <body>
     <header>
-        <a href="#accueil" class="logo">Trano</a>
+        <a href="salmaouma.html" class="logo">Trano</a>
         <nav class="nav-links">
-            <a href="#app-section" class="btn" data-i18n="nav_app">AppTrano</a>
+            <a href="#app-section" class="btn">AppTrano</a>
             <button type="button" class="btn open-modal-btn" data-modal="reservations" data-i18n="nav_bookings">Vos
                 réservations</button>
             <button type="button" class="btn btn-promo open-modal-btn" data-modal="promo" data-i18n="nav_promo">Gagnez
@@ -968,8 +965,8 @@
 
     <script>
         const translations = {
-           fr: {
-                nav_app: "AppTrano",
+            fr: {
+                nav_app: "Application",
                 nav_bookings: "Vos réservations",
                 nav_promo: "Gagnez 100 DH",
                 nav_login: "Login",
@@ -994,21 +991,9 @@
                 feat_1: "Billets électroniques",
                 feat_2: "Réservation facile",
                 feat_3: "Info-trafic en temps réel",
-                modals: {
-                    reservations: `<div class="modal-simple"><h3>Vos réservations</h3><p>Saisissez votre numéro de dossier et votre e-mail pour consulter ou modifier votre billet de train.</p><form onsubmit="event.preventDefault(); alert('Recherche de votre réservation en cours...');"><input type="text" class="input-auth" placeholder="Référence de réservation (ex: TR-4589)" required><input type="email" class="input-auth" placeholder="Adresse e-mail utilisée" required><button type="submit" class="btn-corail">Retrouver ma réservation</button></form><p class="legal-text">Vous avez un compte Trano ? <a href="#" onclick="event.preventDefault(); ouvrirModal('login');">Connectez-vous ici</a> pour voir tous vos trajets.</p></div>`,
-                    promo: `<div class="modal-split"><div class="modal-left"><img src="seConnecter.jfif" alt="Parrainage Trano" class="modal-img"><span class="tag-parrain">PARRAINEZ UN AMI</span><h3>100 DH pour votre ami, 100 DH pour vous</h3><p>Valable sur toutes vos réservations de train au Maroc avec Trano.</p><a href="#" onclick="event.preventDefault(); ouvrirModal('modalites');">Voir les modalités et conditions</a></div><div class="modal-right"><div class="step"><span class="step-num">1</span><div><strong>Invitez vos amis</strong><p>Partagez votre lien unique avec vos proches.</p></div></div><div class="step"><span class="step-num">2</span><div><strong>Chaque personne parrainée reçoit 100 DH</strong><p>Lorsqu'un de vos proches s'inscrit, il bénéficie d'une réduction sur sa première réservation*.</p></div></div><div class="step"><span class="step-num">3</span><div><strong>Vous gagnez 100 DH</strong><p>Dès que votre proche effectue son premier voyage, vous recevez un crédit sur votre compte.<br><small>* Panier minimum de 250 DH</small></p></div></div><button type="button" class="btn-corail" onclick="ouvrirModal('login')">Continuer</button></div></div>`,
-                    login: `<div class="modal-split"><div class="modal-left"><img src="seConnecter.jfif" alt="Expérience Trano" class="modal-img"><h3>Vivez pleinement l'expérience Trano</h3><p>Profitez de réservations rapides, de vos billets numériques et de réductions grâce à notre programme de parrainage.</p></div><div class="modal-right"><label class="check-mail"><input type="checkbox"><span>Envoyez-moi mes rappels de voyage, offres spéciales et mises à jour Trano par e-mail.</span></label><button type="button" class="btn-social btn-google" onclick="ouvrirModal('google')">S'identifier avec Google</button><button type="button" class="btn-social btn-apple" onclick="ouvrirModal('apple')">Continuer avec Apple</button><button type="button" class="btn-corail" onclick="ouvrirModal('email')">Continuer avec une adresse e-mail</button><p class="legal-text">En créant votre compte, vous acceptez nos <a href="#" onclick="event.preventDefault(); ouvrirModal('conditions');">conditions d'utilisation</a> et notre <a href="#" onclick="event.preventDefault(); ouvrirModal('confidentialite');">politique de confidentialité</a>.</p></div></div>`,
-                    email: `<div class="modal-simple"><button type="button" class="btn-retour" onclick="ouvrirModal('login')">&larr; Retour</button><h3>Connexion par e-mail</h3><p>Saisissez votre adresse e-mail pour activer votre offre Trano.</p><form onsubmit="event.preventDefault(); ouvrirModal('succes');"><input type="email" class="input-auth" placeholder="exemple@email.com" required><button type="submit" class="btn-corail">Continuer</button></form></div>`,
-                    google: `<div class="modal-simple"><button type="button" class="btn-retour" onclick="ouvrirModal('login')">&larr; Retour</button><h3>Se connecter avec Google</h3><p>Sélectionnez un compte pour accéder à <strong>Trano</strong></p><div class="compte-google" onclick="ouvrirModal('succes')"><span class="avatar-g">S</span><div><strong>Compte Étudiant</strong><br><small>etudiant@uca.ac.ma</small></div></div></div>`,
-                    apple: `<div class="modal-simple"><button type="button" class="btn-retour" onclick="ouvrirModal('login')">&larr; Retour</button><h3>Identifiant Apple</h3><p>Utilisez votre compte Apple pour vous connecter à Trano.</p><form onsubmit="event.preventDefault(); ouvrirModal('succes');"><input type="email" class="input-auth" placeholder="E-mail ou identifiant Apple" required><button type="submit" class="btn-social btn-apple">Continuer</button></form></div>`,
-                    succes: `<div class="modal-simple"><h3>Connexion réussie !</h3><p>Votre réduction de <strong>100 DH</strong> a bien été activée sur votre compte Trano.</p><button type="button" class="btn-corail" onclick="overlay.style.display='none'; currentModalKey=null;">Profiter de mon offre</button></div>`,
-                    modalites: `<div class="modal-simple" style="text-align: left; max-height: 70vh; overflow-y: auto;"><button type="button" class="btn-retour" onclick="ouvrirModal('promo')">&larr; Retour</button><h3>Modalités et conditions des offres Trano</h3><p><small>Dernière mise à jour : Décembre 2026</small></p><p>Les réductions promotionnelles Trano sont valables pour toute réservation de billet de train effectuée avant la fin du compte à rebours indiqué.</p><p><strong>1. Conditions d'éligibilité :</strong> L'offre est réservée aux utilisateurs créant un compte valide sur la plateforme Trano.</p><p><strong>2. Utilisation :</strong> La remise s'applique automatiquement lors du paiement et n'est pas cumulable avec d'autres promotions en cours.</p></div>`,
-                    conditions: `<div class="modal-simple" style="text-align: left; max-height: 70vh; overflow-y: auto;"><button type="button" class="btn-retour" onclick="ouvrirModal('login')">&larr; Retour</button><h3>Conditions d'utilisation</h3><p><small>Dernière mise à jour : Décembre 2026</small></p><p>En créant un compte sur Trano, vous acceptez de fournir des informations exactes et d'utiliser la plateforme conformément aux règles en vigueur.</p><p><strong>1. Réservations :</strong> Trano facilite la réservation en ligne de vos trajets en train au Maroc.</p><p><strong>2. Compte utilisateur :</strong> Vous êtes responsable de la confidentialité de vos identifiants de connexion.</p></div>`,
-                    confidentialite: `<div class="modal-simple" style="text-align: left; max-height: 70vh; overflow-y: auto;"><button type="button" class="btn-retour" onclick="ouvrirModal('login')">&larr; Retour</button><h3>Politique de confidentialité</h3><p><small>Dernière mise à jour : Décembre 2026</small></p><p>Vos données personnelles (adresse e-mail, historique de réservation) sont collectées uniquement pour gérer votre compte et activer vos réductions Trano.</p><p><strong>Protection des données :</strong> Vos informations ne sont jamais revendues à des tiers et vous pouvez demander leur suppression à tout moment.</p></div>`
-                }
             },
             en: {
-                nav_app: "AppTrano",
+                nav_app: "App",
                 nav_bookings: "Your bookings",
                 nav_promo: "Get 100 MAD",
                 nav_login: "Login",
@@ -1033,21 +1018,9 @@
                 feat_1: "Electronic tickets",
                 feat_2: "Easy booking",
                 feat_3: "Real-time traffic info",
-                modals: {
-                    reservations: `<div class="modal-simple"><h3>Your bookings</h3><p>Enter your booking reference and email address to view or modify your train ticket.</p><form onsubmit="event.preventDefault(); alert('Searching for your booking...');"><input type="text" class="input-auth" placeholder="Booking reference (e.g. TR-4589)" required><input type="email" class="input-auth" placeholder="Email address used" required><button type="submit" class="btn-corail">Find my booking</button></form><p class="legal-text">Have a Trano account? <a href="#" onclick="event.preventDefault(); ouvrirModal('login');">Log in here</a> to see all your trips.</p></div>`,
-                    promo: `<div class="modal-split"><div class="modal-left"><img src="seConnecter.jfif" alt="Trano Referral" class="modal-img"><span class="tag-parrain">REFER A FRIEND</span><h3>100 MAD for your friend, 100 MAD for you</h3><p>Valid on all your train bookings in Morocco with Trano.</p><a href="#" onclick="event.preventDefault(); ouvrirModal('modalites');">View terms and conditions</a></div><div class="modal-right"><div class="step"><span class="step-num">1</span><div><strong>Invite your friends</strong><p>Share your unique link with your loved ones.</p></div></div><div class="step"><span class="step-num">2</span><div><strong>Each referred friend gets 100 MAD</strong><p>When a friend signs up, they get a discount on their first booking*.</p></div></div><div class="step"><span class="step-num">3</span><div><strong>You earn 100 MAD</strong><p>Once your friend completes their first trip, you receive credit in your account.<br><small>* Minimum spend of 250 MAD</small></p></div></div><button type="button" class="btn-corail" onclick="ouvrirModal('login')">Continue</button></div></div>`,
-                    login: `<div class="modal-split"><div class="modal-left"><img src="seConnecter.jfif" alt="Trano Experience" class="modal-img"><h3>Get the full Trano experience</h3><p>Enjoy fast bookings, digital tickets, and discounts through our referral program.</p></div><div class="modal-right"><label class="check-mail"><input type="checkbox"><span>Send me my travel reminders, special offers, and Trano updates by email.</span></label><button type="button" class="btn-social btn-google" onclick="ouvrirModal('google')">Sign in with Google</button><button type="button" class="btn-social btn-apple" onclick="ouvrirModal('apple')">Continue with Apple</button><button type="button" class="btn-corail" onclick="ouvrirModal('email')">Continue with email</button><p class="legal-text">By creating your account, you agree to our <a href="#" onclick="event.preventDefault(); ouvrirModal('conditions');">terms of use</a> and <a href="#" onclick="event.preventDefault(); ouvrirModal('confidentialite');">privacy policy</a>.</p></div></div>`,
-                    email: `<div class="modal-simple"><button type="button" class="btn-retour" onclick="ouvrirModal('login')">&larr; Back</button><h3>Sign in with email</h3><p>Enter your email address to activate your Trano offer.</p><form onsubmit="event.preventDefault(); ouvrirModal('succes');"><input type="email" class="input-auth" placeholder="example@email.com" required><button type="submit" class="btn-corail">Continue</button></form></div>`,
-                    google: `<div class="modal-simple"><button type="button" class="btn-retour" onclick="ouvrirModal('login')">&larr; Back</button><h3>Sign in with Google</h3><p>Select an account to continue to <strong>Trano</strong></p><div class="compte-google" onclick="ouvrirModal('succes')"><span class="avatar-g">S</span><div><strong>Student Account</strong><br><small>etudiant@uca.ac.ma</small></div></div></div>`,
-                    apple: `<div class="modal-simple"><button type="button" class="btn-retour" onclick="ouvrirModal('login')">&larr; Back</button><h3>Apple ID</h3><p>Use your Apple account to sign in to Trano.</p><form onsubmit="event.preventDefault(); ouvrirModal('succes');"><input type="email" class="input-auth" placeholder="Email or Apple ID" required><button type="submit" class="btn-social btn-apple">Continue</button></form></div>`,
-                    succes: `<div class="modal-simple"><h3>Login successful!</h3><p>Your <strong>100 MAD</strong> discount has been activated on your Trano account.</p><button type="button" class="btn-corail" onclick="overlay.style.display='none'; currentModalKey=null;">Enjoy my offer</button></div>`,
-                    modalites: `<div class="modal-simple" style="text-align: left; max-height: 70vh; overflow-y: auto;"><button type="button" class="btn-retour" onclick="ouvrirModal('promo')">&larr; Back</button><h3>Trano Offers Terms and Conditions</h3><p><small>Last updated: December 2026</small></p><p>Trano promotional discounts are valid for any train ticket booking made before the displayed countdown expires.</p><p><strong>1. Eligibility:</strong> The offer is reserved for users creating a valid account on the Trano platform.</p><p><strong>2. Usage:</strong> The discount applies automatically at checkout and cannot be combined with other ongoing promotions.</p></div>`,
-                    conditions: `<div class="modal-simple" style="text-align: left; max-height: 70vh; overflow-y: auto;"><button type="button" class="btn-retour" onclick="ouvrirModal('login')">&larr; Back</button><h3>Terms of Use</h3><p><small>Last updated: December 2026</small></p><p>By creating an account on Trano, you agree to provide accurate information and use the platform in accordance with applicable rules.</p><p><strong>1. Bookings:</strong> Trano facilitates online booking for your train journeys in Morocco.</p><p><strong>2. User Account:</strong> You are responsible for keeping your login credentials confidential.</p></div>`,
-                    confidentialite: `<div class="modal-simple" style="text-align: left; max-height: 70vh; overflow-y: auto;"><button type="button" class="btn-retour" onclick="ouvrirModal('login')">&larr; Back</button><h3>Privacy Policy</h3><p><small>Last updated: December 2026</small></p><p>Your personal data (email address, booking history) is collected solely to manage your account and activate your Trano discounts.</p><p><strong>Data Protection:</strong> Your information is never sold to third parties and you may request its deletion at any time.</p></div>`
-                }
             },
             ar: {
-                nav_app: "تطبيق ترانو",
+                nav_app: "التطبيق",
                 nav_bookings: "حجوزاتك",
                 nav_promo: "اربح 100 درهم",
                 nav_login: "تسجيل الدخول",
@@ -1072,18 +1045,6 @@
                 feat_1: "تذاكر إلكترونية",
                 feat_2: "حجز سهل وسريع",
                 feat_3: "معلومات حركة القطارات مباشرة",
-                modals: {
-                    reservations: `<div class="modal-simple"><h3>حجوزاتك</h3><p>أدخل رقم الحجز وبريدك الإلكتروني للاطلاع على تذكرة القطار أو تعديلها.</p><form onsubmit="event.preventDefault(); alert('جاري البحث عن حجزك...');"><input type="text" class="input-auth" placeholder="مرجع الحجز (مثال: TR-4589)" required><input type="email" class="input-auth" placeholder="البريد الإلكتروني المستخدم" required><button type="submit" class="btn-corail">البحث عن حجزي</button></form><p class="legal-text">هل لديك حساب في ترانو؟ <a href="#" onclick="event.preventDefault(); ouvrirModal('login');">سجل الدخول هنا</a> لعرض جميع رحلاتك.</p></div>`,
-                    promo: `<div class="modal-split"><div class="modal-left"><img src="seConnecter.jfif" alt="دعوة الأصدقاء" class="modal-img"><span class="tag-parrain">ادعُ صديقاً</span><h3>100 درهم لصديقك، و 100 درهم لك</h3><p>صالح على جميع حجوزات القطار في المغرب مع ترانو.</p><a href="#" onclick="event.preventDefault(); ouvrirModal('modalites');">عرض الشروط والأحكام</a></div><div class="modal-right"><div class="step"><span class="step-num">1</span><div><strong>ادعُ أصدقاءك</strong><p>شارك رابطك الخاص مع أقاربك وأصدقائك.</p></div></div><div class="step"><span class="step-num">2</span><div><strong>كل صديق مدعو يحصل على 100 درهم</strong><p>عند تسجيل أحد أصدقائك، يستفيد من خصم على حجزه الأول*.</p></div></div><div class="step"><span class="step-num">3</span><div><strong>أنت تربح 100 درهم</strong><p>بمجرد إتمام صديقك لرحلته الأولى، تتلقى رصيداً في حسابك.<br><small>* الحد الأدنى للطلب 250 درهم</small></p></div></div><button type="button" class="btn-corail" onclick="ouvrirModal('login')">متابعة</button></div></div>`,
-                    login: `<div class="modal-split"><div class="modal-left"><img src="seConnecter.jfif" alt="تجربة ترانو" class="modal-img"><h3>عش تجربة ترانو الكاملة</h3><p>استمتع بحجوزات سريعة وتذاكر إلكترونية وخصومات بفضل برنامج الإحالة الخاص بنا.</p></div><div class="modal-right"><label class="check-mail"><input type="checkbox"><span>أرسل لي تذكيرات السفر والعروض الخاصة وتحديثات ترانو عبر البريد الإلكتروني.</span></label><button type="button" class="btn-social btn-google" onclick="ouvrirModal('google')">تسجيل الدخول عبر Google</button><button type="button" class="btn-social btn-apple" onclick="ouvrirModal('apple')">المتابعة مع Apple</button><button type="button" class="btn-corail" onclick="ouvrirModal('email')">المتابعة عبر البريد الإلكتروني</button><p class="legal-text">بإنشاء حسابك، فإنك توافق على <a href="#" onclick="event.preventDefault(); ouvrirModal('conditions');">شروط الاستخدام</a> و<a href="#" onclick="event.preventDefault(); ouvrirModal('confidentialite');">سياسة الخصوصية</a>.</p></div></div>`,
-                    email: `<div class="modal-simple"><button type="button" class="btn-retour" onclick="ouvrirModal('login')">&rarr; رجوع</button><h3>تسجيل الدخول بالبريد الإلكتروني</h3><p>أدخل بريدك الإلكتروني لتفعيل عرض ترانو الخاص بك.</p><form onsubmit="event.preventDefault(); ouvrirModal('succes');"><input type="email" class="input-auth" placeholder="example@email.com" required><button type="submit" class="btn-corail">متابعة</button></form></div>`,
-                    google: `<div class="modal-simple"><button type="button" class="btn-retour" onclick="ouvrirModal('login')">&rarr; رجوع</button><h3>تسجيل الدخول عبر Google</h3><p>اختر حساباً للوصول إلى <strong>ترانو</strong></p><div class="compte-google" onclick="ouvrirModal('succes')"><span class="avatar-g">S</span><div><strong>حساب طالب</strong><br><small>etudiant@uca.ac.ma</small></div></div></div>`,
-                    apple: `<div class="modal-simple"><button type="button" class="btn-retour" onclick="ouvrirModal('login')">&rarr; رجوع</button><h3>حساب Apple</h3><p>استخدم حساب Apple الخاص بك لتسجيل الدخول إلى ترانو.</p><form onsubmit="event.preventDefault(); ouvrirModal('succes');"><input type="email" class="input-auth" placeholder="البريد الإلكتروني أو معرف Apple" required><button type="submit" class="btn-social btn-apple">متابعة</button></form></div>`,
-                    succes: `<div class="modal-simple"><h3>تم تسجيل الدخول بنجاح !</h3><p>تم تفعيل خصم <strong>100 درهم</strong> على حسابك في ترانو.</p><button type="button" class="btn-corail" onclick="overlay.style.display='none'; currentModalKey=null;">الاستفادة من عرضي</button></div>`,
-                    modalites: `<div class="modal-simple" style="text-align: right; max-height: 70vh; overflow-y: auto;"><button type="button" class="btn-retour" onclick="ouvrirModal('promo')">&rarr; رجوع</button><h3>شروط وأحكام عروض ترانو</h3><p><small>آخر تحديث: ديسمبر 2026</small></p><p>تُعد خصومات ترانو الترويجية صالحة لأي حجز تذكرة قطار يتم قبل انتهاء العد التنازلي الموضح.</p><p><strong>1. شروط الأهلية:</strong> العرض مخصص للمستخدمين الذين ينشئون حساباً صالحاً على منصة ترانو.</p><p><strong>2. الاستخدام:</strong> يُطبق الخصم تلقائياً عند الدفع ولا يمكن جمعه مع عروض ترويجية أخرى جارية.</p></div>`,
-                    conditions: `<div class="modal-simple" style="text-align: right; max-height: 70vh; overflow-y: auto;"><button type="button" class="btn-retour" onclick="ouvrirModal('login')">&rarr; رجوع</button><h3>شروط الاستخدام</h3><p><small>آخر تحديث: ديسمبر 2026</small></p><p>بإنشاء حساب على ترانو، فإنك توافق على تقديم معلومات دقيقة واستخدام المنصة وفقاً للقوانين المعمول بها.</p><p><strong>1. الحجوزات:</strong> تسهل ترانو الحجز عبر الإنترنت لرحلات القطار الخاصة بك في المغرب.</p><p><strong>2. حساب المستخدم:</strong> أنت مسؤول عن الحفاظ على سرية بيانات تسجيل الدخول الخاصة بك.</p></div>`,
-                    confidentialite: `<div class="modal-simple" style="text-align: right; max-height: 70vh; overflow-y: auto;"><button type="button" class="btn-retour" onclick="ouvrirModal('login')">&rarr; رجوع</button><h3>سياسة الخصوصية</h3><p><small>آخر تحديث: ديسمبر 2026</small></p><p>يتم جمع بياناتك الشخصية (البريد الإلكتروني، سجل الحجوزات) فقط لإدارة حسابك وتفعيل خصومات ترانو الخاصة بك.</p><p><strong>حماية البيانات:</strong> لا يتم بيع معلوماتك أبداً لأطراف ثالثة ويمكنك طلب حذفها في أي وقت.</p></div>`
-                }
             }
         };
 
@@ -1091,12 +1052,154 @@
         const modalContent = document.getElementById('modalContent');
         const btnClose = document.getElementById('btnClose');
         const boutonsModal = document.querySelectorAll('[data-modal]');
-        let currentLang = localStorage.getItem("trano_lang") || "fr";
-        let currentModalKey = null;
+
+        const contenue = {
+            reservations: `
+  <div class="modal-simple">
+    <h3>Vos réservations</h3>
+    <p>Saisissez votre numéro de dossier et votre e-mail pour afficher vos billets de train.</p>
+    <form onsubmit="afficherReservations(event)">
+      <input type="text" id="resRef" class="input-auth" placeholder="Référence de réservation (ex: TR-4589)" required>
+      <input type="email" id="resEmail" class="input-auth" placeholder="Adresse e-mail utilisée" required>
+      <button type="submit" class="btn-corail">Retrouver ma réservation</button>
+    </form>
+    <p class="legal-text">
+      Vous avez un compte Trano ? <a href="#" onclick="event.preventDefault(); ouvrirModal('login');">Connectez-vous ici</a> pour voir tous vos trajets.
+    </p>
+  </div>
+`,
+            promo: `
+        <div class="modal-split">
+          <div class="modal-left">
+            <img src="seConnecter.jfif" alt="Parrainage Trano" class="modal-img">
+            <span class="tag-parrain">PARRAINEZ UN AMI</span>
+            <h3>100 DH pour votre ami, 100 DH pour vous</h3>
+            <p>Valable sur toutes vos réservations de train au Maroc avec Trano.</p>
+            <a href="#" onclick="event.preventDefault(); ouvrirModal('modalites');">Voir les modalités et conditions</a>
+          </div>
+          <div class="modal-right">
+            <div class="step">
+              <span class="step-num">1</span>
+              <div>
+                <strong>Invitez vos amis</strong>
+                <p>Partagez votre lien unique avec vos proches.</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step-num">2</span>
+              <div>
+                <strong>Chaque personne parrainée reçoit 100 DH</strong>
+                <p>Lorsqu'un de vos proches s'inscrit, il bénéficie d'une réduction sur sa première réservation*.</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step-num">3</span>
+              <div>
+                <strong>Vous gagnez 100 DH</strong>
+                <p>Dès que votre proche effectue son premier voyage, vous recevez un crédit sur votre compte.<br><small>* Panier minimum de 250 DH</small></p>
+              </div>
+            </div>
+            <button type="button" class="btn-corail" onclick="ouvrirModal('login')">Continuer</button>
+          </div>
+        </div>
+      `,
+            login: `
+        <div class="modal-split">
+          <div class="modal-left">
+            <img src="seConnecter.jfif" alt="Expérience Trano" class="modal-img">
+            <h3>Vivez pleinement l'expérience Trano</h3>
+            <p>Profitez de réservations rapides, de vos billets numériques et de réductions grâce à notre programme de parrainage.</p>
+          </div>
+          <div class="modal-right">
+            <label class="check-mail">
+              <input type="checkbox">
+              <span>Envoyez-moi mes rappels de voyage, offres spéciales et mises à jour Trano par e-mail.</span>
+            </label>
+            <button type="button" class="btn-social btn-google" onclick="ouvrirModal('google')">S'identifier avec Google</button>
+            <button type="button" class="btn-social btn-apple" onclick="ouvrirModal('apple')">Continuer avec Apple</button>
+            <button type="button" class="btn-corail" onclick="ouvrirModal('email')">Continuer avec une adresse e-mail</button>
+            <p class="legal-text">
+              En créant votre compte, vous acceptez nos <a href="#" onclick="event.preventDefault(); ouvrirModal('conditions');">conditions d'utilisation</a> et notre <a href="#" onclick="event.preventDefault(); ouvrirModal('confidentialite');">politique de confidentialité</a>.
+            </p>
+          </div>
+        </div>
+      `,
+            email: `
+        <div class="modal-simple">
+          <button type="button" class="btn-retour" onclick="ouvrirModal('login')">&larr; Retour</button>
+          <h3>Connexion par e-mail</h3>
+          <p>Saisissez votre adresse e-mail pour activer votre offre Trano.</p>
+          <form onsubmit="event.preventDefault(); ouvrirModal('succes');">
+            <input type="email" class="input-auth" placeholder="exemple@email.com" required>
+            <button type="submit" class="btn-corail">Continuer</button>
+          </form>
+        </div>
+      `,
+            google: `
+        <div class="modal-simple">
+          <button type="button" class="btn-retour" onclick="ouvrirModal('login')">&larr; Retour</button>
+          <h3>Se connecter avec Google</h3>
+          <p>Sélectionnez un compte pour accéder à <strong>Trano</strong></p>
+          <div class="compte-google" onclick="ouvrirModal('succes')">
+            <span class="avatar-g">S</span>
+            <div>
+              <strong>Compte Étudiant</strong><br>
+              <small>etudiant@uca.ac.ma</small>
+            </div>
+          </div>
+        </div>
+      `,
+            apple: `
+        <div class="modal-simple">
+          <button type="button" class="btn-retour" onclick="ouvrirModal('login')">&larr; Retour</button>
+          <h3>Identifiant Apple</h3>
+          <p>Utilisez votre compte Apple pour vous connecter à Trano.</p>
+          <form onsubmit="event.preventDefault(); ouvrirModal('succes');">
+            <input type="email" class="input-auth" placeholder="E-mail ou identifiant Apple" required>
+            <button type="submit" class="btn-social btn-apple">Continuer</button>
+          </form>
+        </div>
+      `,
+            succes: `
+        <div class="modal-simple">
+          <h3>Connexion réussie !</h3>
+          <p>Votre réduction de <strong>100 DH</strong> a bien été activée sur votre compte Trano.</p>
+          <button type="button" class="btn-corail" onclick="overlay.style.display='none'">Profiter de mon offre</button>
+        </div>
+      `,
+            modalites: `
+        <div class="modal-simple" style="text-align: left; max-height: 70vh; overflow-y: auto;">
+          <button type="button" class="btn-retour" onclick="ouvrirModal('promo')">&larr; Retour</button>
+          <h3>Modalités et conditions des offres Trano</h3>
+          <p><small>Dernière mise à jour : Décembre 2026</small></p>
+          <p>Les réductions promotionnelles Trano sont valables pour toute réservation de billet de train effectuée avant la fin du compte à rebours indiqué.</p>
+          <p><strong>1. Conditions d'éligibilité :</strong> L'offre est réservée aux utilisateurs créant un compte valide sur la plateforme Trano.</p>
+          <p><strong>2. Utilisation :</strong> La remise s'applique automatiquement lors du paiement et n'est pas cumulable avec d'autres promotions en cours.</p>
+        </div>
+      `,
+            conditions: `
+        <div class="modal-simple" style="text-align: left; max-height: 70vh; overflow-y: auto;">
+          <button type="button" class="btn-retour" onclick="ouvrirModal('login')">&larr; Retour</button>
+          <h3>Conditions d'utilisation</h3>
+          <p><small>Dernière mise à jour : Décembre 2026</small></p>
+          <p>En créant un compte sur Trano, vous acceptez de fournir des informations exactes et d'utiliser la plateforme conformément aux règles en vigueur.</p>
+          <p><strong>1. Réservations :</strong> Trano facilite la réservation en ligne de vos trajets en train au Maroc.</p>
+          <p><strong>2. Compte utilisateur :</strong> Vous êtes responsable de la confidentialité de vos identifiants de connexion.</p>
+        </div>
+      `,
+            confidentialite: `
+        <div class="modal-simple" style="text-align: left; max-height: 70vh; overflow-y: auto;">
+          <button type="button" class="btn-retour" onclick="ouvrirModal('login')">&larr; Retour</button>
+          <h3>Politique de confidentialité</h3>
+          <p><small>Dernière mise à jour : Décembre 2026</small></p>
+          <p>Vos données personnelles (adresse e-mail, historique de réservation) sont collectées uniquement pour gérer votre compte et activer vos réductions Trano.</p>
+          <p><strong>Protection des données :</strong> Vos informations ne sont jamais revendues à des tiers et vous pouvez demander leur suppression à tout moment.</p>
+        </div>
+      `
+        };
 
         function ouvrirModal(cle) {
-            currentModalKey = cle;
-            modalContent.innerHTML = translations[currentLang].modals[cle];
+            modalContent.innerHTML = contenue[cle];
             overlay.style.display = 'flex';
         }
         function afficherReservations(event) {
@@ -1166,20 +1269,17 @@
             btn.onclick = () => ouvrirModal(btn.dataset.modal);
         });
 
-        btnClose.onclick = () => {
-            overlay.style.display = 'none';
-            currentModalKey = null;
-        };
-
+        btnClose.onclick = () => overlay.style.display = 'none';
         overlay.onclick = (e) => {
-            if (e.target === overlay) {
-                overlay.style.display = 'none';
-                currentModalKey = null;
-            }
+            if (e.target === overlay) overlay.style.display = 'none';
         };
 
         document.addEventListener("DOMContentLoaded", () => {
             const langSelect = document.getElementById("langSelect");
+            let currentLang = localStorage.getItem("trano_lang") || "fr";
+
+
+
 
             const applyLanguage = (lang) => {
                 const scrollPos = window.scrollY;
@@ -1194,10 +1294,6 @@
                         el.textContent = dict[key];
                     }
                 });
-
-                if (overlay.style.display === "flex" && currentModalKey) {
-                    modalContent.innerHTML = dict.modals[currentModalKey];
-                }
 
                 window.scrollTo(0, scrollPos);
             };

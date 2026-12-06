@@ -10,31 +10,135 @@
         :root {
             --trano-bleu-fonce: #1d3b66;
             --trano-bleu-vif: #2b6cb0;
-            --trano-vert: #48bb78;
+            --trano-vert: #22a06b;
             --trano-corail: #f56565;
-            --trano-fond: #f0f1f5;
+            --trano-fond: #e2e6ef;
         }
-
 
         * {
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 95px;
+        }
+
         body {
             margin: 0;
             font-family: 'Segoe UI', Arial, sans-serif;
-            background-color: #f0f1f5;
+            background-color: #e2e6ef;
+        }
+
+        .top-hero-wrapper {
+            background: linear-gradient(135deg, #0f294a 0%, #195190 100%);
+            color: #ffffff;
+            padding-bottom: 105px;
+        }
+
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            max-width: 1200px;
+            width: 92%;
+            margin: 0 auto;
+            padding: 20px 0;
+            background: transparent;
+        }
+
+        .logo {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            font-size: 46px;
+            font-weight: 800;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .logo::before {
+            content: "";
+            position: absolute;
+            top: 4px;
+            left: -12px;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background-color: #22a06b;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .nav-links .btn,
+        #langSelect {
+            font: inherit;
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+            background: transparent;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .nav-links .btn:hover,
+        #langSelect:hover {
+            color: #22a06b;
+            background-color: rgba(34, 160, 107, 0.14);
+        }
+
+        #langSelect option {
+            background-color: #0f294a;
+            color: #ffffff;
+        }
+
+        .hero-tranos {
+            background: transparent;
+            max-width: 1200px;
+            width: 92%;
+            margin: 0 auto;
+            padding: 24px 0 10px;
+        }
+
+        .hero-tranos h1 {
+            font-size: 46px;
+            font-weight: 800;
+            margin: 0 0 10px;
+            color: #ffffff;
+        }
+
+        .hero-tranos .subtitle {
+            font-size: 20px;
+            color: #e2e8f0;
+            margin: 0;
+        }
+
+        #reservation {
+            position: relative;
+            z-index: 20;
+            margin-top: -62px;
         }
 
         .carte-recherche {
             position: relative;
             width: 92%;
             max-width: 1200px;
-            margin: 20px auto 0 auto;
+            margin: 0 auto;
             padding: 20px 22px;
             background-color: white;
-            border-radius: 12px;
-            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(15, 41, 74, 0.14);
             z-index: 10;
         }
 
@@ -196,7 +300,6 @@
             left: 25px;
         }
 
-
         #calendrier {
             display: none;
             position: absolute;
@@ -273,12 +376,6 @@
             color: #0f2a6b;
         }
 
-        .prix-jour {
-            display: block;
-            font-size: 10px;
-            color: #8a93ad;
-        }
-
         .weekend {
             font-weight: bold;
         }
@@ -306,10 +403,6 @@
             color: white;
         }
 
-        .choisi .prix-jour {
-            color: white;
-        }
-
         .pied {
             margin-top: 10px;
             text-align: right;
@@ -320,7 +413,6 @@
             cursor: pointer;
             text-decoration: underline;
         }
-
 
         #resultats {
             width: 92%;
@@ -401,45 +493,21 @@
             color: #7c86a8;
         }
 
-
         @keyframes flottementDoux {
-
-            0%,
-            100% {
-                transform: translateY(0px);
-            }
-
-            50% {
-                transform: translateY(-6px);
-            }
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
         }
 
         @keyframes trajetContainer {
-            0% {
-                transform: scale(1.1) translate(0px, 0px);
-            }
-
-            50% {
-                transform: scale(1.18) translate(-18px, -6px);
-            }
-
-            100% {
-                transform: scale(1.1) translate(0px, 0px);
-            }
+            0% { transform: scale(1.1) translate(0px, 0px); }
+            50% { transform: scale(1.18) translate(-18px, -6px); }
+            100% { transform: scale(1.1) translate(0px, 0px); }
         }
 
         @keyframes trajetCarte1 {
-            0% {
-                transform: scale(1.08) translate(0px, 0px);
-            }
-
-            50% {
-                transform: scale(1.15) translate(-12px, -4px);
-            }
-
-            100% {
-                transform: scale(1.08) translate(0px, 0px);
-            }
+            0% { transform: scale(1.08) translate(0px, 0px); }
+            50% { transform: scale(1.15) translate(-12px, -4px); }
+            100% { transform: scale(1.08) translate(0px, 0px); }
         }
 
         .trano-offres-container {
@@ -465,7 +533,7 @@
             height: 100%;
             object-fit: cover;
             object-position: center 48%;
-            opacity: 2;
+            opacity: 0.85;
             filter: brightness(1.08);
             z-index: 0;
             pointer-events: none;
@@ -538,10 +606,6 @@
             cursor: grab;
         }
 
-        .slider:active {
-            cursor: grabbing;
-        }
-
         .slides {
             display: flex;
             transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
@@ -565,7 +629,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 8px 20px rgba(29, 59, 102, 1);
+            box-shadow: 0 8px 20px rgba(29, 59, 102, 0.25);
             transition: transform 0.3s ease;
             overflow: hidden;
         }
@@ -755,21 +819,10 @@
             transition: all 0.25s ease;
         }
 
-        #s1:checked~.slides {
-            transform: translateX(0px);
-        }
-
-        #s2:checked~.slides {
-            transform: translateX(-396px);
-        }
-
-        #s3:checked~.slides {
-            transform: translateX(-792px);
-        }
-
-        #s4:checked~.slides {
-            transform: translateX(-1188px);
-        }
+        #s1:checked~.slides { transform: translateX(0px); }
+        #s2:checked~.slides { transform: translateX(-396px); }
+        #s3:checked~.slides { transform: translateX(-792px); }
+        #s4:checked~.slides { transform: translateX(-1188px); }
 
         #s1:checked~.la label[for="s1"],
         #s2:checked~.la label[for="s2"],
@@ -805,14 +858,132 @@
             transform: translateY(-50%) scale(1.08);
         }
 
-        .prev {
-            left: -20px;
+        .prev { left: -20px; }
+        .next { right: -20px; }
+
+        .app-section {
+            width: 92%;
+            max-width: 1200px;
+            margin: 40px auto 60px;
+            padding: 44px 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 64px;
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 10px 35px rgba(29, 59, 102, 0.08);
         }
 
-        .next {
-            right: -20px;
+        .qr-card {
+            width: 320px;
+            flex-shrink: 0;
+            padding: 25px;
+            text-align: center;
+            border: 2px solid #123b75;
+            border-radius: 25px;
         }
 
+        .qr-card h2 {
+            color: #1d3b66;
+            font-size: 30px;
+            margin: 0 0 8px;
+        }
+
+        .qr-card .subtitle {
+            color: #777;
+            font-size: 15px;
+            margin: 0 0 25px;
+        }
+
+        .qr-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: auto;
+            overflow: hidden;
+        }
+
+        .qr-image {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: #e04e4e;
+            box-shadow: 0 0 15px #f96b6b;
+            animation: scan 2s linear infinite alternate;
+        }
+
+        @keyframes scan {
+            from { top: 0; }
+            to { top: 98%; }
+        }
+
+        .scan-text {
+            color: #123b75;
+            margin: 20px 0 0;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .app-info {
+            flex: 1;
+        }
+
+        .app-info h2 {
+            color: #1d3b66;
+            font-size: 38px;
+            margin: 0 0 16px;
+        }
+
+        .description {
+            color: #666;
+            font-size: 18px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .features {
+            list-style: none;
+            padding: 0;
+            margin: 28px 0;
+        }
+
+        .features li {
+            margin-bottom: 18px;
+            font-size: 19px;
+            color: #123b75;
+        }
+
+        .store-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .store-btn {
+            background: #f96b6b;
+            color: white;
+            padding: 14px 24px;
+            border-radius: 10px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            transition: background-color 0.2s ease;
+        }
+
+        .store-btn:hover {
+            background: #e04e4e;
+            cursor: pointer;
+        }
 
         .overlay {
             display: none;
@@ -822,19 +993,19 @@
             backdrop-filter: blur(3px);
             align-items: center;
             justify-content: center;
-            z-index: 100;
+            z-index: 200;
         }
 
         .modal-box {
             position: relative;
             background-color: #ffffff;
-            border-radius: 24px;
+            border-radius: 26px;
             width: fit-content;
-            max-width: 92vw;
-            padding: 35px 30px;
+            max-width: 94vw;
+            padding: 45px 42px;
             text-align: center;
             color: var(--trano-bleu-fonce);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
             box-sizing: border-box;
         }
 
@@ -844,15 +1015,21 @@
             right: 18px;
             background: none;
             border: none;
-            font-size: 26px;
+            font-size: 28px;
             color: var(--trano-bleu-fonce);
             cursor: pointer;
         }
 
         .modal-simple {
-            width: 390px;
+            width: 520px;
             max-width: 100%;
             text-align: center;
+        }
+
+        .modal-simple h3,
+        .modal-left h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
         }
 
         .modal-img {
@@ -865,9 +1042,9 @@
 
         .modal-simple p,
         .modal-left p {
-            font-size: 14px;
+            font-size: 15px;
             line-height: 1.55;
-            color: #e04e4e;
+            color: #475569;
         }
 
         .modal-simple a,
@@ -880,8 +1057,8 @@
 
         .modal-split {
             display: flex;
-            gap: 35px;
-            width: 760px;
+            gap: 42px;
+            width: 920px;
             max-width: 100%;
             text-align: left;
             align-items: center;
@@ -890,7 +1067,7 @@
         .modal-left {
             flex: 1;
             background-color: #f1f5f9;
-            padding: 25px;
+            padding: 28px;
             border-radius: 16px;
         }
 
@@ -898,20 +1075,12 @@
             flex: 1;
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 14px;
         }
 
-        .modal-titre-res {
-            margin: 8px 0 16px;
-        }
-
-        .modal-paiement-box {
-            text-align: left;
-        }
-
-        .modal-titre-paie {
-            margin: 6px 0 14px;
-        }
+        .modal-titre-res { margin: 8px 0 16px; }
+        .modal-paiement-box { text-align: left; }
+        .modal-titre-paie { margin: 6px 0 14px; }
 
         .erreur-visa {
             display: none;
@@ -925,22 +1094,6 @@
             display: none;
             text-align: center;
             padding: 15px 0;
-        }
-
-        .confirmation-paiement h3 {
-            margin: 10px 0 6px;
-        }
-
-        .confirmation-paiement p {
-            font-size: 14px;
-            color: #475569;
-            margin-bottom: 18px;
-        }
-
-        .modal-legal-scroll {
-            text-align: left;
-            max-height: 70vh;
-            overflow-y: auto;
         }
 
         .tag-parrain {
@@ -985,18 +1138,13 @@
             cursor: pointer;
         }
 
-        label.check-mail input[type="checkbox"] {
-            margin-top: 3px;
-            cursor: pointer;
-        }
-
         .btn-corail {
             background-color: var(--trano-corail);
             color: #ffffff;
             border: none;
             border-radius: 10px;
-            padding: 13px 20px;
-            font-size: 15px;
+            padding: 14px 20px;
+            font-size: 16px;
             font-weight: bold;
             cursor: pointer;
             width: 100%;
@@ -1026,9 +1174,7 @@
             border: 1px solid #cbd5e1;
         }
 
-        .btn-google:hover {
-            background-color: #f8fafc;
-        }
+        .btn-google:hover { background-color: #f8fafc; }
 
         .btn-apple {
             background-color: #0f172a;
@@ -1036,9 +1182,7 @@
             border: none;
         }
 
-        .btn-apple:hover {
-            background-color: #1e293b;
-        }
+        .btn-apple:hover { background-color: #1e293b; }
 
         .legal-text {
             font-size: 11px;
@@ -1062,11 +1206,11 @@
         .input-auth {
             display: block;
             width: 100%;
-            padding: 12px 14px;
+            padding: 14px 16px;
             margin: 15px 0 8px;
             border: 1px solid #cbd5e1;
             border-radius: 10px;
-            font-size: 14px;
+            font-size: 15px;
             box-sizing: border-box;
         }
 
@@ -1082,9 +1226,7 @@
             cursor: pointer;
         }
 
-        .compte-google:hover {
-            background-color: #f8fafc;
-        }
+        .compte-google:hover { background-color: #f8fafc; }
 
         .avatar-g {
             width: 36px;
@@ -1096,66 +1238,6 @@
             align-items: center;
             justify-content: center;
             font-weight: bold;
-        }
-
-     
-        @media screen and (max-width: 950px) {
-            .trano-offres-container {
-                flex-direction: column;
-                padding: 2rem;
-                text-align: center;
-            }
-
-            .trano-offres-text h3,
-            .trano-offres-text p {
-                margin-left: 0;
-            }
-
-            .modal-split {
-                flex-direction: column;
-            }
-        }
-
-        @media screen and (max-width: 800px) {
-
-            .ligne,
-            .barre {
-                flex-direction: column;
-            }
-
-            .champ:first-child {
-                border-radius: 8px 8px 0 0;
-            }
-
-            .champ:last-child {
-                border-radius: 0 0 8px 8px;
-            }
-
-            #btn-rechercher {
-                height: 52px;
-            }
-
-            #calendrier {
-                width: calc(100% - 44px);
-                max-height: 70vh;
-                overflow: auto;
-            }
-
-            .deux-mois {
-                flex-direction: column;
-                gap: 20px;
-            }
-
-            .train {
-                flex-direction: column;
-                text-align: center;
-                gap: 12px;
-            }
-
-            .droite {
-                flex-direction: column;
-                gap: 10px;
-            }
         }
 
         .recap-details {
@@ -1179,25 +1261,10 @@
             padding-bottom: 8px;
         }
 
-        .recap-ligne:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
-
-        .recap-ligne strong {
-            color: var(--trano-bleu-fonce);
-            font-weight: 700;
-        }
-
-        .recap-ligne.total {
-            margin-top: 4px;
-            font-size: 16px;
-        }
-
-        .recap-ligne.total strong {
-            color: #c94a53;
-            font-size: 20px;
-        }
+        .recap-ligne:last-child { border-bottom: none; padding-bottom: 0; }
+        .recap-ligne strong { color: var(--trano-bleu-fonce); font-weight: 700; }
+        .recap-ligne.total { margin-top: 4px; font-size: 16px; }
+        .recap-ligne.total strong { color: #c94a53; font-size: 20px; }
 
         .option-visa {
             display: flex;
@@ -1213,19 +1280,13 @@
             font-size: 14px;
         }
 
-        .visa-gauche {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
+        .visa-gauche { display: flex; align-items: center; gap: 10px; }
         .radio-visa {
             width: 16px;
             height: 16px;
             border-radius: 50%;
             border: 5px solid var(--trano-bleu-fonce);
             background-color: #ffffff;
-            box-sizing: border-box;
         }
 
         .badge-visa {
@@ -1247,25 +1308,16 @@
             margin-top: 8px;
         }
 
-        #form-visa .input-auth {
-            margin: 5px 0 10px;
-        }
-
-        .ligne-visa {
-            display: flex;
-            gap: 12px;
-        }
-
-        .ligne-visa>div {
-            flex: 1;
-        }
+        #form-visa .input-auth { margin: 5px 0 10px; }
+        .ligne-visa { display: flex; gap: 12px; }
+        .ligne-visa>div { flex: 1; }
 
         .icone-succes {
             width: 56px;
             height: 56px;
             margin: 0 auto;
             border-radius: 50%;
-            background-color: var(--trano-vert);
+            background-color: #22a06b;
             color: #ffffff;
             font-size: 28px;
             font-weight: bold;
@@ -1273,80 +1325,164 @@
             align-items: center;
             justify-content: center;
         }
+
+        [dir="rtl"] .champ:first-child { border-radius: 0 8px 8px 0; }
+        [dir="rtl"] .champ:last-child { border-radius: 8px 0 0 8px; }
+        [dir="rtl"] .bouton-date { text-align: right; }
+        [dir="rtl"] .icone { margin-right: 0; margin-left: 8px; }
+        [dir="rtl"] .carte2,
+        [dir="rtl"] .carte3,
+        [dir="rtl"] .carte4 {
+            align-items: flex-end;
+            text-align: right;
+            padding-right: 24px;
+            padding-left: 135px;
+        }
+        [dir="rtl"] .carte-offre .btn-info { right: auto; left: 14px; }
+        [dir="rtl"] #s2:checked~.slides { transform: translateX(396px); }
+        [dir="rtl"] #s3:checked~.slides { transform: translateX(792px); }
+        [dir="rtl"] #s4:checked~.slides { transform: translateX(1188px); }
+        [dir="rtl"] .modal-split { text-align: right; }
+        [dir="rtl"] .recap-details { text-align: right; }
+
+        @media screen and (max-width: 950px) {
+            .trano-offres-container,
+            .app-section {
+                flex-direction: column;
+                padding: 2rem;
+                text-align: center;
+            }
+
+            .trano-offres-text h3,
+            .trano-offres-text p {
+                margin-left: 0;
+            }
+
+            .modal-split {
+                flex-direction: column;
+            }
+        }
+
+        @media screen and (max-width: 800px) {
+            .ligne,
+            .barre {
+                flex-direction: column;
+            }
+
+            .champ:first-child,
+            [dir="rtl"] .champ:first-child { border-radius: 8px 8px 0 0; }
+            .champ:last-child,
+            [dir="rtl"] .champ:last-child { border-radius: 0 0 8px 8px; }
+            #btn-rechercher { height: 52px; }
+
+            #calendrier {
+                width: calc(100% - 44px);
+                max-height: 70vh;
+                overflow: auto;
+            }
+
+            .deux-mois { flex-direction: column; gap: 20px; }
+            .train { flex-direction: column; text-align: center; gap: 12px; }
+            .droite { flex-direction: column; gap: 10px; }
+        }
     </style>
 </head>
 
 <body>
+    <div class="top-hero-wrapper" id="accueil">
+        <header>
+            <a href="#accueil" class="logo">Trano</a>
+            <nav class="nav-links">
+                <a href="#reservation" class="btn" data-i18n="nav_search">Réserver</a>
+                <a href="#offres" class="btn" data-i18n="nav_offers">Offres</a>
+                <a href="#app-section" class="btn" data-i18n="nav_app">AppTrano</a>
+                <button type="button" class="btn open-modal-btn" data-modal="connecter" data-i18n="nav_login">Login</button>
+                <select id="langSelect" aria-label="Langue">
+                    <option value="fr">Français</option>
+                    <option value="en">English</option>
+                    <option value="ar">العربية</option>
+                </select>
+            </nav>
+        </header>
 
-    <div class="carte-recherche" id="carte">
-        <div class="ligne">
-            <div class="barre">
-                <div class="champ large">
-                    <select id="depart">
-                        <option value="Marrakech" selected>Marrakech, Maroc</option>
-                        <option value="Casablanca">Casablanca, Maroc</option>
-                        <option value="Rabat">Rabat, Maroc</option>
-                        <option value="Tanger">Tanger, Maroc</option>
-                        <option value="Fès">Fès, Maroc</option>
-                        <option value="Meknès">Meknès, Maroc</option>
-                    </select>
-                    <button type="button" id="btn-echange">&#8644;</button>
+        <section class="hero-tranos">
+            <div class="hero-omio-content">
+                <h1><span data-i18n="welcome">Bienvenue sur</span> <span>Trano</span></h1>
+                <p class="subtitle" data-i18n="subtitle">Réservez simplement vos trajets en train au Maroc avec Trano</p>
+            </div>
+        </section>
+    </div>
+
+    <section id="reservation">
+        <div class="carte-recherche" id="carte">
+            <div class="ligne">
+                <div class="barre">
+                    <div class="champ large">
+                        <select id="depart">
+                            <option value="Marrakech" data-i18n="city_marrakech" selected>Marrakech, Maroc</option>
+                            <option value="Casablanca" data-i18n="city_casablanca">Casablanca, Maroc</option>
+                            <option value="Rabat" data-i18n="city_rabat">Rabat, Maroc</option>
+                            <option value="Tanger" data-i18n="city_tanger">Tanger, Maroc</option>
+                            <option value="Fès" data-i18n="city_fes">Fès, Maroc</option>
+                            <option value="Meknès" data-i18n="city_meknes">Meknès, Maroc</option>
+                        </select>
+                        <button type="button" id="btn-echange">&#8644;</button>
+                    </div>
+
+                    <div class="champ large">
+                        <select id="arrivee">
+                            <option value="Marrakech" data-i18n="city_marrakech">Marrakech, Maroc</option>
+                            <option value="Casablanca" data-i18n="city_casablanca" selected>Casablanca, Maroc</option>
+                            <option value="Rabat" data-i18n="city_rabat">Rabat, Maroc</option>
+                            <option value="Tanger" data-i18n="city_tanger">Tanger, Maroc</option>
+                            <option value="Fès" data-i18n="city_fes">Fès, Maroc</option>
+                            <option value="Meknès" data-i18n="city_meknes">Meknès, Maroc</option>
+                        </select>
+                    </div>
+
+                    <div class="champ petit">
+                        <input type="button" id="btn-aller" class="bouton-date" value="">
+                    </div>
+
+                    <div class="champ petit">
+                        <input type="button" id="btn-retour" class="bouton-date grise" value="+ Ajouter retour">
+                    </div>
+
+                    <div class="champ large">
+                        <span class="icone"></span>
+                        <select id="voyageurs">
+                            <option value="1" data-i18n="pax_1">1 voyageur</option>
+                            <option value="2" data-i18n="pax_2">2 voyageurs</option>
+                            <option value="3" data-i18n="pax_3">3 voyageurs</option>
+                            <option value="4" data-i18n="pax_4">4 voyageurs</option>
+                        </select>
+                        <select id="classe">
+                            <option value="2" data-i18n="class_2">2ème classe</option>
+                            <option value="1" data-i18n="class_1">1ère classe</option>
+                        </select>
+                    </div>
                 </div>
 
-                <div class="champ large">
-                    <select id="arrivee">
-                        <option value="Marrakech">Marrakech, Maroc</option>
-                        <option value="Casablanca" selected>Casablanca, Maroc</option>
-                        <option value="Rabat">Rabat, Maroc</option>
-                        <option value="Tanger">Tanger, Maroc</option>
-                        <option value="Fès">Fès, Maroc</option>
-                        <option value="Meknès">Meknès, Maroc</option>
-                    </select>
-                </div>
-
-                <div class="champ petit">
-                    <input type="button" id="btn-aller" class="bouton-date" value="">
-                </div>
-
-                <div class="champ petit">
-                    <input type="button" id="btn-retour" class="bouton-date grise" value="+ Ajouter retour">
-                </div>
-
-                <div class="champ large">
-                    <span class="icone"></span>
-                    <select id="voyageurs">
-                        <option value="1">1 voyageur</option>
-                        <option value="2">2 voyageurs</option>
-                        <option value="3">3 voyageurs</option>
-                        <option value="4">4 voyageurs</option>
-                    </select>
-                    <select id="classe">
-                        <option value="2">2ème classe</option>
-                        <option value="1">1ère classe</option>
-                    </select>
-                </div>
+                <input type="button" id="btn-rechercher" data-i18n-val="search_btn" value="Rechercher">
             </div>
 
-            <input type="button" id="btn-rechercher" value="Rechercher">
-        </div>
+            <div class="option">
+                <div class="interrupteur actif" id="interrupteur"></div>
+                <span data-i18n="find_stay">Trouver un hébergement</span>
+            </div>
 
-        <div class="option">
-            <div class="interrupteur actif" id="interrupteur"></div>
-            <span>Trouver un hébergement</span>
+            <div id="calendrier"></div>
         </div>
-
-        <div id="calendrier"></div>
-    </div>
+    </section>
 
     <div id="resultats"></div>
 
-    <section class="trano-offres-container">
-        <img src="seConnecter.jfif" alt="" class="bg-live-container">
-        <section class="trano-offres-text">
-            <h3>Offres Trano</h3>
-            <p>Découvrez des offres Trano exclusives avec des prix avantageux sur vos billets de <strong>train au
-                    Maroc</strong>, sans bouger de chez vous !</p>
-        </section>
+    <section id="offres" class="trano-offres-container">
+        <img src="container.jfif" alt="" class="bg-live-container">
+        <div class="trano-offres-text">
+            <h3 data-i18n="offers_title">Offres Trano</h3>
+            <p data-i18n-html="offers_desc">Découvrez des offres Trano exclusives avec des prix avantageux sur vos billets de <strong>train au Maroc</strong>, sans bouger de chez vous !</p>
+        </div>
 
         <div class="slider-wrapper">
             <button type="button" class="fleche-slider prev">&lsaquo;</button>
@@ -1361,40 +1497,40 @@
                     <article class="carte-offre carte1">
                         <img src="carte1.jpg" alt="" class="bg-live-carte1">
                         <button type="button" class="btn-info" data-modal="info1">i</button>
-                        <h4>Offre Spéciale Voyage</h4>
-                        <p>J'économise 10 % immédiatement</p>
-                        <button type="button" data-modal="connecter">Mon offre</button>
+                        <h4 data-i18n="card1_title">Offre Spéciale Voyage</h4>
+                        <p data-i18n="card1_desc">J'économise 10 % immédiatement</p>
+                        <button type="button" data-modal="connecter" data-i18n="card1_btn">Mon offre</button>
                         <div class="chrono">
-                            <div class="bloc-temps"><span>5</span><small>jours</small></div>
-                            <div class="bloc-temps"><span>18</span><small>heures</small></div>
-                            <div class="bloc-temps"><span>20</span><small>min</small></div>
-                            <div class="bloc-temps"><span>5</span><small>sec</small></div>
+                            <div class="bloc-temps"><span>5</span><small data-i18n="unit_days">jours</small></div>
+                            <div class="bloc-temps"><span>18</span><small data-i18n="unit_hours">heures</small></div>
+                            <div class="bloc-temps"><span>20</span><small data-i18n="unit_min">min</small></div>
+                            <div class="bloc-temps"><span>5</span><small data-i18n="unit_sec">sec</small></div>
                         </div>
                     </article>
 
                     <article class="carte-offre carte2">
                         <button type="button" class="btn-info" data-modal="info2">i</button>
-                        <h4>10 % de réduction</h4>
-                        <p>Sur votre prochain trajet en train</p>
-                        <button type="button" data-modal="connecter">Utiliser cette remise</button>
+                        <h4 data-i18n="card2_title">10 % de réduction</h4>
+                        <p data-i18n="card2_desc">Sur votre prochain trajet en train</p>
+                        <button type="button" data-modal="connecter" data-i18n="card2_btn">Utiliser cette remise</button>
                         <div class="chrono">
-                            <div class="bloc-temps"><span>31</span><small>jours</small></div>
-                            <div class="bloc-temps"><span>18</span><small>heures</small></div>
-                            <div class="bloc-temps"><span>30</span><small>min</small></div>
-                            <div class="bloc-temps"><span>10</span><small>sec</small></div>
+                            <div class="bloc-temps"><span>31</span><small data-i18n="unit_days">jours</small></div>
+                            <div class="bloc-temps"><span>18</span><small data-i18n="unit_hours">heures</small></div>
+                            <div class="bloc-temps"><span>30</span><small data-i18n="unit_min">min</small></div>
+                            <div class="bloc-temps"><span>10</span><small data-i18n="unit_sec">sec</small></div>
                         </div>
                     </article>
 
                     <article class="carte-offre carte3">
-                        <h4>Vivez pleinement l'expérience Trano</h4>
-                        <p>Connectez-vous pour bénéficier des meilleurs tarifs et gérer vos billets en un clic.</p>
-                        <button type="button" data-modal="connecter">Se connecter</button>
+                        <h4 data-i18n="card3_title">Vivez pleinement l'expérience Trano</h4>
+                        <p data-i18n="card3_desc">Connectez-vous pour bénéficier des meilleurs tarifs et gérer vos billets en un clic.</p>
+                        <button type="button" data-modal="connecter" data-i18n="card3_btn">Se connecter</button>
                     </article>
 
                     <article class="carte-offre carte4">
-                        <h4>Recommandez des amis et gagnez</h4>
-                        <p>Voyagez plus, dépensez moins : parrainez vos proches et gagnez jusqu'à 100 DH.</p>
-                        <button type="button" data-modal="parrainez">+ d'infos</button>
+                        <h4 data-i18n="card4_title">Recommandez des amis et gagnez</h4>
+                        <p data-i18n="card4_desc">Voyagez plus, dépensez moins : parrainez vos proches et gagnez jusqu'à 100 DH.</p>
+                        <button type="button" data-modal="parrainez" data-i18n="card4_btn">+ d'infos</button>
                     </article>
                 </div>
 
@@ -1410,6 +1546,34 @@
         </div>
     </section>
 
+    <section id="app-section" class="app-section">
+        <div class="qr-card">
+            <h2>Trano</h2>
+            <p class="subtitle" data-i18n="qr_sub">Votre billet électronique</p>
+            <div class="qr-container">
+                <img src="index0.png" alt="QR Code" class="qr-image">
+                <div class="scan-line"></div>
+            </div>
+            <p class="scan-text" data-i18n="qr_scan">Scannez votre QR Code</p>
+        </div>
+
+        <div class="app-info">
+            <h2 data-i18n="app_title">Notre application gratuite</h2>
+            <p class="description" data-i18n="app_desc">
+                Découvrez Trano, votre solution simple
+                pour réserver et organiser vos voyages en train.
+            </p>
+            <ul class="features">
+                <li>▦ &nbsp; <span data-i18n="feat_1">Billets électroniques</span></li>
+                <li>◉ &nbsp; <span data-i18n="feat_2">Réservation facile</span></li>
+                <li>◷ &nbsp; <span data-i18n="feat_3">Info-trafic en temps réel</span></li>
+            </ul>
+            <div class="store-buttons">
+                <a href="https://www.apple.com/app-store/" target="_blank" class="store-btn"> App Store</a>
+                <a href="https://play.google.com/store" target="_blank" class="store-btn">▶ Google Play</a>
+            </div>
+        </div>
+    </section>
 
     <div class="overlay" id="modalOverlay">
         <div class="modal-box">
@@ -1418,35 +1582,18 @@
         </div>
     </div>
 
-
     <div class="overlay" id="modal-reservation">
         <div class="modal-box modal-simple">
             <button type="button" class="modal-close" id="fermer-modal-res">&times;</button>
-
             <span class="tag-parrain">RÉCAPITULATIF DE SÉLECTION</span>
             <h3 class="modal-titre-res">Votre billet Trano</h3>
 
             <div class="recap-details">
-                <div class="recap-ligne">
-                    <span>Train :</span>
-                    <strong id="recap-type">Train rapide</strong>
-                </div>
-                <div class="recap-ligne">
-                    <span>Trajet :</span>
-                    <strong id="recap-trajet">Marrakech &rarr; Casablanca</strong>
-                </div>
-                <div class="recap-ligne">
-                    <span>Date &amp; Heure :</span>
-                    <strong id="recap-date">sam. 05 déc. à 06:30</strong>
-                </div>
-                <div class="recap-ligne">
-                    <span>Passagers :</span>
-                    <strong id="recap-passagers">1 voyageur • 2ème classe</strong>
-                </div>
-                <div class="recap-ligne total">
-                    <span>Prix total :</span>
-                    <strong id="recap-prix">95 MAD</strong>
-                </div>
+                <div class="recap-ligne"><span>Train :</span><strong id="recap-type">Train rapide</strong></div>
+                <div class="recap-ligne"><span>Trajet :</span><strong id="recap-trajet">Marrakech &rarr; Casablanca</strong></div>
+                <div class="recap-ligne"><span>Date &amp; Heure :</span><strong id="recap-date">sam. 05 déc. à 06:30</strong></div>
+                <div class="recap-ligne"><span>Passagers :</span><strong id="recap-passagers">1 voyageur • 2ème classe</strong></div>
+                <div class="recap-ligne total"><span>Prix total :</span><strong id="recap-prix">95 MAD</strong></div>
             </div>
 
             <button type="button" class="btn-corail" id="btn-confirmer-billet">Continuer vers le paiement</button>
@@ -1474,8 +1621,7 @@
                 <input type="text" class="input-auth" id="visa-nom" placeholder="Ex: SALMA BENALI" required>
 
                 <label class="label-paie">Numéro de carte Visa</label>
-                <input type="text" class="input-auth" id="visa-num" placeholder="4532 •••• •••• ••••" maxlength="19"
-                    required>
+                <input type="text" class="input-auth" id="visa-num" placeholder="4532 •••• •••• ••••" maxlength="19" required>
 
                 <div class="ligne-visa">
                     <div>
@@ -1484,8 +1630,7 @@
                     </div>
                     <div>
                         <label class="label-paie">CVV</label>
-                        <input type="password" class="input-auth" id="visa-cvv" placeholder="123" maxlength="3"
-                            required>
+                        <input type="password" class="input-auth" id="visa-cvv" placeholder="123" maxlength="3" required>
                     </div>
                 </div>
 
@@ -1496,16 +1641,13 @@
             <div id="confirmation-paiement" class="confirmation-paiement">
                 <div class="icone-succes">&#10003;</div>
                 <h3>Paiement validé !</h3>
-                <p>
-                    Votre billet Trano a bien été réservé avec votre carte Visa. Bon voyage !
-                </p>
+                <p>Votre billet Trano a bien été réservé avec votre carte Visa. Bon voyage !</p>
                 <button type="button" class="btn-corail" id="btn-terminer-paie">Fermer</button>
             </div>
         </div>
     </div>
 
     <script>
-
         var moisNoms = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin",
             "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"];
         var moisCourts = ["janv.", "févr.", "mars", "avr.", "mai", "juin",
@@ -1550,7 +1692,6 @@
 
         var maintenant = new Date();
         var aujourdhuiTxt = versTexte(maintenant.getFullYear(), maintenant.getMonth(), maintenant.getDate());
-
         var demain = new Date(maintenant.getFullYear(), maintenant.getMonth(), maintenant.getDate() + 1);
         var dateAller = versTexte(demain.getFullYear(), demain.getMonth(), demain.getDate());
         var dateRetour = "";
@@ -1558,17 +1699,11 @@
         var modeCalendrier = "aller";
         var moisAffiche = maintenant.getMonth();
         var anneeAffichee = maintenant.getFullYear();
-
         var hebergement = true;
         var resultatsTrains = [[], []];
 
-        function deuxChiffres(n) {
-            return (n < 10) ? "0" + n : "" + n;
-        }
-
-        function versTexte(annee, mois, jour) {
-            return annee + "-" + deuxChiffres(mois + 1) + "-" + deuxChiffres(jour);
-        }
+        function deuxChiffres(n) { return (n < 10) ? "0" + n : "" + n; }
+        function versTexte(annee, mois, jour) { return annee + "-" + deuxChiffres(mois + 1) + "-" + deuxChiffres(jour); }
 
         function versAffichage(txt) {
             var p = txt.split("-");
@@ -1578,25 +1713,18 @@
 
         function trouverRoute(a, b) {
             for (var i = 0; i < routes.length; i++) {
-                if ((routes[i].a == a && routes[i].b == b) || (routes[i].a == b && routes[i].b == a)) {
-                    return routes[i];
-                }
+                if ((routes[i].a == a && routes[i].b == b) || (routes[i].a == b && routes[i].b == a)) return routes[i];
             }
             return null;
         }
 
-        function formaterDuree(duree) {
-            return Math.floor(duree / 60) + "h" + deuxChiffres(duree % 60);
-        }
+        function formaterDuree(duree) { return Math.floor(duree / 60) + "h" + deuxChiffres(duree % 60); }
 
         function calculerArrivee(heure, duree) {
             var p = heure.split(":");
             var minutes = parseInt(p[0], 10) * 60 + parseInt(p[1], 10) + duree;
             var suffixe = "";
-            if (minutes >= 1440) {
-                minutes = minutes - 1440;
-                suffixe = " (+1)";
-            }
+            if (minutes >= 1440) { minutes -= 1440; suffixe = " (+1)"; }
             return deuxChiffres(Math.floor(minutes / 60)) + ":" + deuxChiffres(minutes % 60) + suffixe;
         }
 
@@ -1609,78 +1737,46 @@
 
         function basculer() {
             hebergement = !hebergement;
-            if (hebergement) {
-                interrupteur.className = "interrupteur actif";
-            } else {
-                interrupteur.className = "interrupteur";
-            }
+            interrupteur.className = hebergement ? "interrupteur actif" : "interrupteur";
         }
 
         function dessinerMois(annee, mois, position) {
             var premier = new Date(annee, mois, 1).getDay();
             var decalage = (premier + 6) % 7;
             var nbJours = new Date(annee, mois + 1, 0).getDate();
-            var route = trouverRoute(champDepart.value, champArrivee.value);
             var minimum = (modeCalendrier == "retour") ? dateAller : aujourdhuiTxt;
 
             var html = "<div class='mois'><div class='entete'>";
             if (position == "gauche") {
-                if (annee == maintenant.getFullYear() && mois == maintenant.getMonth()) {
-                    html += "<span class='fleche-cal inactive'>&lt;</span>";
-                } else {
-                    html += "<span class='fleche-cal' onclick='moisPrecedent()'>&lt;</span>";
-                }
+                html += (annee == maintenant.getFullYear() && mois == maintenant.getMonth())
+                    ? "<span class='fleche-cal inactive'>&lt;</span>"
+                    : "<span class='fleche-cal' onclick='moisPrecedent()'>&lt;</span>";
             } else {
                 html += "<span class='fleche-cal vide'></span>";
             }
             html += "<b>" + moisNoms[mois] + " " + annee + "</b>";
-            if (position == "droite") {
-                html += "<span class='fleche-cal' onclick='moisSuivant()'>&gt;</span>";
-            } else {
-                html += "<span class='fleche-cal vide'></span>";
-            }
-            html += "</div>";
+            html += (position == "droite") ? "<span class='fleche-cal' onclick='moisSuivant()'>&gt;</span>" : "<span class='fleche-cal vide'></span>";
+            html += "</div><table><tr>";
 
-            html += "<table><tr>";
-            for (var i = 0; i < 7; i++) {
-                if (i >= 5) {
-                    html += "<th class='weekend'>" + joursEntetes[i] + "</th>";
-                } else {
-                    html += "<th>" + joursEntetes[i] + "</th>";
-                }
-            }
+            for (var i = 0; i < 7; i++) html += (i >= 5) ? "<th class='weekend'>" + joursEntetes[i] + "</th>" : "<th>" + joursEntetes[i] + "</th>";
             html += "</tr><tr>";
-
-            for (var v = 0; v < decalage; v++) {
-                html += "<td></td>";
-            }
+            for (var v = 0; v < decalage; v++) html += "<td></td>";
 
             var colonne = decalage;
             for (var j = 1; j <= nbJours; j++) {
-                if (colonne == 7) {
-                    html += "</tr><tr>";
-                    colonne = 0;
-                }
-
+                if (colonne == 7) { html += "</tr><tr>"; colonne = 0; }
                 var dateTxt = versTexte(annee, mois, j);
-                var classe = "jour";
-                if (colonne >= 5) {
-                    classe += " weekend";
-                }
+                var classe = "jour" + (colonne >= 5 ? " weekend" : "");
 
                 if (dateTxt < minimum) {
                     html += "<td><div class='" + classe + " passe'>" + j + "</div></td>";
                 } else {
-                    if (dateTxt == dateAller || dateTxt == dateRetour) {
-                        classe += " choisi";
-                    } else if (dateRetour != "" && dateTxt > dateAller && dateTxt < dateRetour) {
-                        classe += " entre";
-                    }
+                    if (dateTxt == dateAller || dateTxt == dateRetour) classe += " choisi";
+                    else if (dateRetour != "" && dateTxt > dateAller && dateTxt < dateRetour) classe += " entre";
                     html += "<td><div class='" + classe + " libre' onclick='choisir(" + annee + "," + mois + "," + j + ")'>" + j + "</div></td>";
                 }
                 colonne++;
             }
-
             html += "</tr></table></div>";
             return html;
         }
@@ -1688,88 +1784,53 @@
         function dessinerCalendrier() {
             var mois2 = moisAffiche + 1;
             var annee2 = anneeAffichee;
-            if (mois2 > 11) {
-                mois2 = 0;
-                annee2++;
-            }
-
-            var html = "<div class='deux-mois'>";
-            html += dessinerMois(anneeAffichee, moisAffiche, "gauche");
-            html += dessinerMois(annee2, mois2, "droite");
-            html += "</div>";
-
-            if (modeCalendrier == "retour" && dateRetour != "") {
-                html += "<div class='pied'><span class='lien' onclick='supprimerRetour()'>Supprimer le retour</span></div>";
-            }
+            if (mois2 > 11) { mois2 = 0; annee2++; }
+            var html = "<div class='deux-mois'>" + dessinerMois(anneeAffichee, moisAffiche, "gauche") + dessinerMois(annee2, mois2, "droite") + "</div>";
+            if (modeCalendrier == "retour" && dateRetour != "") html += "<div class='pied'><span class='lien' onclick='supprimerRetour()'>Supprimer le retour</span></div>";
             calendrier.innerHTML = html;
         }
 
-        function majCalendrier() {
-            if (calendrier.style.display == "block") {
-                dessinerCalendrier();
-            }
-        }
+        function majCalendrier() { if (calendrier.style.display == "block") dessinerCalendrier(); }
 
         function moisPrecedent() {
-            if (anneeAffichee == maintenant.getFullYear() && moisAffiche == maintenant.getMonth()) {
-                return;
-            }
+            if (anneeAffichee == maintenant.getFullYear() && moisAffiche == maintenant.getMonth()) return;
             moisAffiche--;
-            if (moisAffiche < 0) {
-                moisAffiche = 11;
-                anneeAffichee--;
-            }
+            if (moisAffiche < 0) { moisAffiche = 11; anneeAffichee--; }
             dessinerCalendrier();
         }
 
         function moisSuivant() {
             moisAffiche++;
-            if (moisAffiche > 11) {
-                moisAffiche = 0;
-                anneeAffichee++;
-            }
+            if (moisAffiche > 11) { moisAffiche = 0; anneeAffichee++; }
             dessinerCalendrier();
         }
 
         function ouvrirCalendrier(mode) {
-            if (calendrier.style.display == "block" && modeCalendrier == mode) {
-                fermerCalendrier();
-                return;
-            }
+            if (calendrier.style.display == "block" && modeCalendrier == mode) { fermerCalendrier(); return; }
             modeCalendrier = mode;
-
-            var ref = dateAller;
-            if (mode == "retour" && dateRetour != "") {
-                ref = dateRetour;
-            }
+            var ref = (mode == "retour" && dateRetour != "") ? dateRetour : dateAller;
             var p = ref.split("-");
             anneeAffichee = parseInt(p[0], 10);
             moisAffiche = parseInt(p[1], 10) - 1;
-
             dessinerCalendrier();
             calendrier.style.display = "block";
         }
 
-        function fermerCalendrier() {
-            calendrier.style.display = "none";
-        }
+        function fermerCalendrier() { calendrier.style.display = "none"; }
 
         function supprimerRetour() {
             dateRetour = "";
-            btnRetour.value = "+ Ajouter retour";
+            btnRetour.value = translations[currentLang].add_return;
             btnRetour.className = "bouton-date grise";
             fermerCalendrier();
         }
 
         function choisir(annee, mois, j) {
             var txt = versTexte(annee, mois, j);
-
             if (modeCalendrier == "aller") {
                 dateAller = txt;
                 btnAller.value = versAffichage(txt);
-                if (dateRetour != "" && dateRetour < dateAller) {
-                    supprimerRetour();
-                }
+                if (dateRetour != "" && dateRetour < dateAller) supprimerRetour();
             } else {
                 dateRetour = txt;
                 btnRetour.value = versAffichage(txt);
@@ -1781,20 +1842,13 @@
         function trainsDuTrajet(dep, arr, date) {
             var liste = [];
             var route = trouverRoute(dep, arr);
-            if (route == null) {
-                return liste;
-            }
+            if (!route) return liste;
             var heureActuelle = deuxChiffres(maintenant.getHours()) + ":" + deuxChiffres(maintenant.getMinutes());
-
             for (var i = 0; i < departs.length; i++) {
-                if (date == aujourdhuiTxt && departs[i] < heureActuelle) {
-                    continue;
-                }
+                if (date == aujourdhuiTxt && departs[i] < heureActuelle) continue;
                 var p2 = Math.round(route.prix * coeffPrix[i]);
                 liste.push({
-                    dep: dep,
-                    arr: arr,
-                    date: date,
+                    dep: dep, arr: arr, date: date,
                     heureDep: departs[i],
                     heureArr: calculerArrivee(departs[i], route.duree),
                     type: typesTrain[i],
@@ -1814,181 +1868,100 @@
 
             var titre = (sens == 0) ? "Aller" : "Retour";
             var html = "<h2>" + titre + " : " + dep + " &rarr; " + arr + " · " + versAffichage(date) + "</h2>";
-
-            if (liste.length == 0) {
-                html += "<p class='aucun'>Plus de train ce jour-là. Choisissez une autre date.</p>";
-            }
+            if (liste.length == 0) html += "<p class='aucun'>Plus de train ce jour-là. Choisissez une autre date.</p>";
 
             for (var i = 0; i < liste.length; i++) {
                 var t = liste[i];
                 var prix = ((classe == "1") ? t.prix1 : t.prix2) * nb;
                 var nomClasse = (classe == "1") ? "1ère classe" : "2ème classe";
-
-                html += "<div class='train'>";
-                html += "  <div>";
-                html += "    <div class='horaires'><b>" + t.heureDep + "</b> &rarr; <b>" + t.heureArr + "</b></div>";
-                html += "    <div class='infos'>" + t.type + " · " + t.duree + " · " + nomClasse + "</div>";
-                html += "  </div>";
-                html += "  <div class='droite'>";
-                html += "    <div class='prix'>" + prix + " MAD<small>" + nb + " voyageur(s)</small></div>";
-                html += "    <input type='button' class='btn-choisir' value='Choisir' onclick='reserver(" + sens + "," + i + ")'>";
-                html += "  </div>";
-                html += "</div>";
+                html += "<div class='train'><div><div class='horaires'><b>" + t.heureDep + "</b> &rarr; <b>" + t.heureArr + "</b></div><div class='infos'>" + t.type + " · " + t.duree + " · " + nomClasse + "</div></div><div class='droite'><div class='prix'>" + prix + " MAD<small>" + nb + " voyageur(s)</small></div><input type='button' class='btn-choisir' value='Choisir' onclick='reserver(" + sens + "," + i + ")'></div></div>";
             }
             return html;
         }
 
-
         function reserver(sens, i) {
             var t = resultatsTrains[sens][i];
             var nb = parseInt(selVoyageurs.value, 10);
-            var classeVal = selClasse.value;
-            var nbVoyageursTxt = selVoyageurs.selectedOptions[0].text;
-            var classeTxt = selClasse.selectedOptions[0].text;
-
-            var prixTotal = ((classeVal == "1") ? t.prix1 : t.prix2) * nb;
-
+            var prixTotal = ((selClasse.value == "1") ? t.prix1 : t.prix2) * nb;
             document.getElementById('recap-type').textContent = t.type;
             document.getElementById('recap-trajet').textContent = t.dep + " → " + t.arr;
             document.getElementById('recap-date').textContent = versAffichage(t.date) + " à " + t.heureDep;
-            document.getElementById('recap-passagers').textContent = nbVoyageursTxt + " • " + classeTxt;
+            document.getElementById('recap-passagers').textContent = selVoyageurs.selectedOptions[0].text + " • " + selClasse.selectedOptions[0].text;
             document.getElementById('recap-prix').textContent = prixTotal + " MAD";
-
             document.getElementById('modal-reservation').style.display = 'flex';
         }
 
-
-        document.getElementById('fermer-modal-res').onclick = function () {
-            document.getElementById('modal-reservation').style.display = 'none';
-        };
-
-        document.getElementById('modal-reservation').onclick = function (e) {
-            if (e.target === this) {
-                this.style.display = 'none';
-            }
-        };
-
+        document.getElementById('fermer-modal-res').onclick = () => document.getElementById('modal-reservation').style.display = 'none';
+        document.getElementById('modal-reservation').onclick = function (e) { if (e.target === this) this.style.display = 'none'; };
 
         document.getElementById('btn-confirmer-billet').onclick = function () {
-            var prixAffiche = document.getElementById('recap-prix').textContent;
-
             document.getElementById('form-visa').style.display = 'block';
             document.getElementById('form-visa').reset();
             document.getElementById('erreur-visa').style.display = 'none';
             document.getElementById('confirmation-paiement').style.display = 'none';
-            document.getElementById('btn-payer-visa').textContent = "Payer " + prixAffiche;
-
+            document.getElementById('btn-payer-visa').textContent = "Payer " + document.getElementById('recap-prix').textContent;
             document.getElementById('modal-reservation').style.display = 'none';
             document.getElementById('modal-paiement').style.display = 'flex';
         };
-
 
         document.getElementById('retour-recap').onclick = function () {
             document.getElementById('modal-paiement').style.display = 'none';
             document.getElementById('modal-reservation').style.display = 'flex';
         };
 
-
-        document.getElementById('visa-num').oninput = function () {
-            this.value = this.value.replace(/\D/g, '').replace(/(.{4})/g, '$1 ').trim();
-        };
-
-        document.getElementById('visa-exp').oninput = function () {
-            this.value = this.value.replace(/\D/g, '').replace(/^(\d{2})(\d)/, '$1/$2');
-            document.getElementById('erreur-visa').style.display = 'none';
-        };
-
+        document.getElementById('visa-num').oninput = function () { this.value = this.value.replace(/\D/g, '').replace(/(.{4})/g, '$1 ').trim(); };
+        document.getElementById('visa-exp').oninput = function () { this.value = this.value.replace(/\D/g, '').replace(/^(\d{2})(\d)/, '$1/$2'); document.getElementById('erreur-visa').style.display = 'none'; };
 
         document.getElementById('form-visa').onsubmit = function (e) {
             e.preventDefault();
-
             var exp = document.getElementById('visa-exp').value;
             var msgErreur = document.getElementById('erreur-visa');
             var parties = exp.split('/');
-
             if (parties.length !== 2 || parties[0].length !== 2 || parties[1].length !== 2) {
                 msgErreur.textContent = "Format invalide. Utilisez MM/AA (ex: 08/28).";
                 msgErreur.style.display = 'block';
                 return;
             }
-
             var mois = parseInt(parties[0], 10);
             var annee = 2000 + parseInt(parties[1], 10);
-
             if (mois < 1 || mois > 12) {
                 msgErreur.textContent = "Le mois d'expiration doit être compris entre 01 et 12.";
                 msgErreur.style.display = 'block';
                 return;
             }
-
-            var aujourdhui = new Date();
-            var anneeActuelle = aujourdhui.getFullYear();
-            var moisActuel = aujourdhui.getMonth() + 1;
-
-            if (annee < anneeActuelle || (annee === anneeActuelle && mois < moisActuel)) {
-                msgErreur.textContent = "Cette carte bancaire est expirée. Veuillez saisir une date valide.";
+            var auj = new Date();
+            if (annee < auj.getFullYear() || (annee === auj.getFullYear() && mois < auj.getMonth() + 1)) {
+                msgErreur.textContent = "Cette carte bancaire est expirée.";
                 msgErreur.style.display = 'block';
                 return;
             }
-
             msgErreur.style.display = 'none';
             this.style.display = 'none';
             document.getElementById('confirmation-paiement').style.display = 'block';
         };
 
-   
         document.getElementById('fermer-modal-paie').onclick =
-            document.getElementById('btn-terminer-paie').onclick = function () {
-                document.getElementById('modal-paiement').style.display = 'none';
-            };
-
-        document.getElementById('modal-paiement').onclick = function (e) {
-            if (e.target === this) {
-                this.style.display = 'none';
-            }
-        };
+        document.getElementById('btn-terminer-paie').onclick = () => document.getElementById('modal-paiement').style.display = 'none';
+        document.getElementById('modal-paiement').onclick = function (e) { if (e.target === this) this.style.display = 'none'; };
 
         function rechercher() {
-            if (champDepart.value == champArrivee.value) {
-                alert("La ville de départ et d'arrivée doivent être différentes.");
-                return;
-            }
-
+            if (champDepart.value == champArrivee.value) { alert("La ville de départ et d'arrivée doivent être différentes."); return; }
             var html = afficherTrains(champDepart.value, champArrivee.value, dateAller, 0);
-
-            if (dateRetour != "") {
-                html += afficherTrains(champArrivee.value, champDepart.value, dateRetour, 1);
-            }
-
+            if (dateRetour != "") html += afficherTrains(champArrivee.value, champDepart.value, dateRetour, 1);
             zoneResultats.innerHTML = html;
             fermerCalendrier();
         }
 
         btnAller.value = versAffichage(dateAller);
-
         btnEchange.addEventListener("click", echanger);
         interrupteur.addEventListener("click", basculer);
         btnRecherche.addEventListener("click", rechercher);
-
-        btnAller.addEventListener("click", function () {
-            ouvrirCalendrier("aller");
-        });
-        btnRetour.addEventListener("click", function () {
-            ouvrirCalendrier("retour");
-        });
-
+        btnAller.addEventListener("click", () => ouvrirCalendrier("aller"));
+        btnRetour.addEventListener("click", () => ouvrirCalendrier("retour"));
         champDepart.addEventListener("change", majCalendrier);
         champArrivee.addEventListener("change", majCalendrier);
-
-        calendrier.addEventListener("click", function (e) {
-            e.stopPropagation();
-        });
-
-        document.addEventListener("click", function (e) {
-            if (!carte.contains(e.target)) {
-                fermerCalendrier();
-            }
-        });
+        calendrier.addEventListener("click", (e) => e.stopPropagation());
+        document.addEventListener("click", (e) => { if (!carte.contains(e.target)) fermerCalendrier(); });
 
         const btnprev = document.querySelector('.prev');
         const btnnext = document.querySelector('.next');
@@ -2001,7 +1974,6 @@
             btnprev.style.display = index === 0 ? 'none' : 'flex';
             btnnext.style.display = index === 3 ? 'none' : 'flex';
         }
-
         btnnext.onclick = () => allerA(index + 1);
         btnprev.onclick = () => allerA(index - 1);
         radios.forEach((r, i) => r.onchange = () => allerA(i));
@@ -2013,157 +1985,17 @@
         const boutonsModal = document.querySelectorAll('[data-modal]');
 
         const contenue = {
-            info1: `
-                <div class="modal-simple">
-                    <h3>Profitez de 10 % de réduction</h3>
-                    <img src="imgredu.png" alt="Offre Trano" class="modal-img">
-                    <p>
-                        Réservez aujourd'hui et économisez sur vos trajets en train au Maroc. Offre valable jusqu'au 04/12/2026.<br>
-                        Réduction maximale de 80 DH.<br>
-                        <a href="#" onclick="event.preventDefault(); ouvrirModal('modalites');">Retrouvez ici les modalités et conditions</a>
-                    </p>
-                    <button type="button" class="btn-corail" onclick="ouvrirModal('connecter')">Utiliser le code</button>
-                </div>
-            `,
-            info2: `
-                <div class="modal-simple">
-                    <h3>Votre offre spéciale voyage</h3>
-                    <img src="pngredu.png" alt="Offre 2" class="modal-img">
-                    <p>
-                        Réservez dès maintenant et bénéficiez d'une réduction exclusive sur vos prochains trajets.<br>
-                        <a href="#" onclick="event.preventDefault(); ouvrirModal('modalites');">Retrouvez ici les modalités et conditions.</a>
-                    </p>
-                    <button type="button" class="btn-corail" onclick="ouvrirModal('connecter')">Utiliser le code</button>
-                </div>
-            `,
-            parrainez: `
-                <div class="modal-split">
-                    <div class="modal-left">
-                        <img src="seConnecter.png" alt="Parrainage Trano" class="modal-img">
-                        <span class="tag-parrain">PARRAINEZ UN AMI</span>
-                        <h3>100 DH pour votre ami, 100 DH pour vous</h3>
-                        <p>Valable sur toutes vos réservations de train au Maroc avec Trano.</p>
-                        <a href="#" onclick="event.preventDefault(); ouvrirModal('modalites');">Voir les modalités et conditions</a>
-                    </div>
-                    <div class="modal-right">
-                        <div class="step">
-                            <span class="step-num">1</span>
-                            <div>
-                                <strong>Invitez vos amis</strong>
-                                <p>Partagez votre lien unique avec vos proches.</p>
-                            </div>
-                        </div>
-                        <div class="step">
-                            <span class="step-num">2</span>
-                            <div>
-                                <strong>Chaque personne parrainée reçoit 100 DH</strong>
-                                <p>Lorsqu'un de vos proches s'inscrit, il bénéficie d'une réduction sur sa première réservation*.</p>
-                            </div>
-                        </div>
-                        <div class="step">
-                            <span class="step-num">3</span>
-                            <div>
-                                <strong>Vous gagnez 100 DH</strong>
-                                <p>Dès que votre proche effectue son premier voyage, vous recevez un crédit sur votre compte.<br><small>* Panier minimum de 250 DH</small></p>
-                            </div>
-                        </div>
-                        <button type="button" class="btn-corail" onclick="ouvrirModal('connecter')">Continuer</button>
-                    </div>
-                </div>
-            `,
-            connecter: `
-                <div class="modal-split">
-                    <div class="modal-left">
-                        <img src="seConnecter.png" alt="Expérience Trano" class="modal-img">
-                        <h3>Vivez pleinement l'expérience Trano</h3>
-                        <p>Profitez de réservations rapides, de vos billets numériques et de réductions grâce à notre programme de parrainage.</p>
-                    </div>
-                    <div class="modal-right">
-                        <label class="check-mail">
-                            <input type="checkbox">
-                            <span>Envoyez-moi mes rappels de voyage, offres spéciales et mises à jour Trano par e-mail.</span>
-                        </label>
-                        <button type="button" class="btn-social btn-google" onclick="ouvrirModal('google')">S'identifier avec Google</button>
-                        <button type="button" class="btn-social btn-apple" onclick="ouvrirModal('apple')">Continuer avec Apple</button>
-                        <button type="button" class="btn-corail" onclick="ouvrirModal('email')">Continuer avec une adresse e-mail</button>
-                        <p class="legal-text">
-                            En créant votre compte, vous acceptez nos <a href="#" onclick="event.preventDefault(); ouvrirModal('conditions');">conditions d'utilisation</a> et notre <a href="#" onclick="event.preventDefault(); ouvrirModal('confidentialite');">politique de confidentialité</a>.
-                        </p>
-                    </div>
-                </div>
-            `,
-            email: `
-                <div class="modal-simple">
-                    <button type="button" class="btn-retour" onclick="ouvrirModal('connecter')">&larr; Retour</button>
-                    <h3>Connexion par e-mail</h3>
-                    <p>Saisissez votre adresse e-mail pour activer votre offre Trano.</p>
-                    <form onsubmit="event.preventDefault(); ouvrirModal('succes');">
-                        <input type="email" class="input-auth" placeholder="exemple@email.com" required>
-                        <button type="submit" class="btn-corail">Continuer</button>
-                    </form>
-                </div>
-            `,
-            google: `
-                <div class="modal-simple">
-                    <button type="button" class="btn-retour" onclick="ouvrirModal('connecter')">&larr; Retour</button>
-                    <h3>Se connecter avec Google</h3>
-                    <p>Sélectionnez un compte pour accéder à <strong>Trano</strong></p>
-                    <div class="compte-google" onclick="ouvrirModal('succes')">
-                        <span class="avatar-g">S</span>
-                        <div>
-                            <strong>Compte Étudiant</strong><br>
-                            <small>etudiant@uca.ac.ma</small>
-                        </div>
-                    </div>
-                </div>
-            `,
-            apple: `
-                <div class="modal-simple">
-                    <button type="button" class="btn-retour" onclick="ouvrirModal('connecter')">&larr; Retour</button>
-                    <h3>Identifiant Apple</h3>
-                    <p>Utilisez votre compte Apple pour vous connecter à Trano.</p>
-                    <form onsubmit="event.preventDefault(); ouvrirModal('succes');">
-                        <input type="email" class="input-auth" placeholder="E-mail ou identifiant Apple" required>
-                        <button type="submit" class="btn-social btn-apple">Continuer</button>
-                    </form>
-                </div>
-            `,
-            succes: `
-                <div class="modal-simple">
-                    <h3>Connexion réussie !</h3>
-                    <p>Votre réduction de <strong>10 %</strong> a bien été activée sur votre compte Trano.</p>
-                    <button type="button" class="btn-corail" onclick="overlay.style.display='none'">Profiter de mon offre</button>
-                </div>
-            `,
-            modalites: `
-                <div class="modal-simple" style="text-align: left; max-height: 70vh; overflow-y: auto;">
-                    <button type="button" class="btn-retour" onclick="ouvrirModal('info1')">&larr; Retour</button>
-                    <h3>Modalités et conditions des offres Trano</h3>
-                    <p><small>Dernière mise à jour : Décembre 2026</small></p>
-                    <p>Les réductions promotionnelles Trano sont valables pour toute réservation de billet de train effectuée avant la fin du compte à rebours indiqué.</p>
-                    <p><strong>1. Conditions d'éligibilité :</strong> L'offre est réservée aux utilisateurs créant un compte valide sur la plateforme Trano.</p>
-                    <p><strong>2. Utilisation :</strong> La remise s'applique automatiquement lors du paiement et n'est pas cumulable avec d'autres promotions en cours.</p>
-                </div>
-            `,
-            conditions: `
-                <div class="modal-simple" style="text-align: left; max-height: 70vh; overflow-y: auto;">
-                    <button type="button" class="btn-retour" onclick="ouvrirModal('connecter')">&larr; Retour</button>
-                    <h3>Conditions d'utilisation</h3>
-                    <p><small>Dernière mise à jour : Décembre 2026</small></p>
-                    <p>En créant un compte sur Trano, vous acceptez de fournir des informations exactes et d'utiliser la plateforme conformément aux règles en vigueur.</p>
-                    <p><strong>1. Réservations :</strong> Trano facilite la réservation en ligne de vos trajets en train au Maroc.</p>
-                    <p><strong>2. Compte utilisateur :</strong> Vous êtes responsable de la confidentialité de vos identifiants de connexion.</p>
-                </div>
-            `,
-            confidentialite: `
-                <div class="modal-simple" style="text-align: left; max-height: 70vh; overflow-y: auto;">
-                    <button type="button" class="btn-retour" onclick="ouvrirModal('connecter')">&larr; Retour</button>
-                    <h3>Politique de confidentialité</h3>
-                    <p><small>Dernière mise à jour : Décembre 2026</small></p>
-                    <p>Vos données personnelles (adresse e-mail, historique de réservation) sont collectées uniquement pour gérer votre compte et activer vos réductions Trano.</p>
-                    <p><strong>Protection des données :</strong> Vos informations ne sont jamais revendues à des tiers et vous pouvez demander leur suppression à tout moment.</p>
-                </div>
-            `
+            info1: `<div class="modal-simple"><h3>Profitez de 10 % de réduction</h3><img src="imgredu.png" alt="Offre Trano" class="modal-img"><p>Réservez aujourd'hui et économisez sur vos trajets en train au Maroc. Offre valable jusqu'au 04/12/2026.<br>Réduction maximale de 80 DH.<br><a href="#" onclick="event.preventDefault(); ouvrirModal('modalites');">Retrouvez ici les modalités et conditions</a></p><button type="button" class="btn-corail" onclick="ouvrirModal('connecter')">Utiliser le code</button></div>`,
+            info2: `<div class="modal-simple"><h3>Votre offre spéciale voyage</h3><img src="pngredu.png" alt="Offre 2" class="modal-img"><p>Réservez dès maintenant et bénéficiez d'une réduction exclusive sur vos prochains trajets.<br><a href="#" onclick="event.preventDefault(); ouvrirModal('modalites');">Retrouvez ici les modalités et conditions.</a></p><button type="button" class="btn-corail" onclick="ouvrirModal('connecter')">Utiliser le code</button></div>`,
+            parrainez: `<div class="modal-split"><div class="modal-left"><img src="seConnecter.jfif" alt="Parrainage Trano" class="modal-img"><span class="tag-parrain">PARRAINEZ UN AMI</span><h3>100 DH pour votre ami, 100 DH pour vous</h3><p>Valable sur toutes vos réservations de train au Maroc avec Trano.</p><a href="#" onclick="event.preventDefault(); ouvrirModal('modalites');">Voir les modalités et conditions</a></div><div class="modal-right"><div class="step"><span class="step-num">1</span><div><strong>Invitez vos amis</strong><p>Partagez votre lien unique avec vos proches.</p></div></div><div class="step"><span class="step-num">2</span><div><strong>Chaque personne parrainée reçoit 100 DH</strong><p>Lorsqu'un de vos proches s'inscrit, il bénéficie d'une réduction sur sa première réservation*.</p></div></div><div class="step"><span class="step-num">3</span><div><strong>Vous gagnez 100 DH</strong><p>Dès que votre proche effectue son premier voyage, vous recevez un crédit sur votre compte.<br><small>* Panier minimum de 250 DH</small></p></div></div><button type="button" class="btn-corail" onclick="ouvrirModal('connecter')">Continuer</button></div></div>`,
+            connecter: `<div class="modal-split"><div class="modal-left"><img src="seConnecter.jfif" alt="Expérience Trano" class="modal-img"><h3>Vivez pleinement l'expérience Trano</h3><p>Profitez de réservations rapides, de vos billets numériques et de réductions grâce à notre programme de parrainage.</p></div><div class="modal-right"><label class="check-mail"><input type="checkbox"><span>Envoyez-moi mes rappels de voyage, offres spéciales et mises à jour Trano par e-mail.</span></label><button type="button" class="btn-social btn-google" onclick="ouvrirModal('google')">S'identifier avec Google</button><button type="button" class="btn-social btn-apple" onclick="ouvrirModal('apple')">Continuer avec Apple</button><button type="button" class="btn-corail" onclick="ouvrirModal('email')">Continuer avec une adresse e-mail</button><p class="legal-text">En créant votre compte, vous acceptez nos <a href="#" onclick="event.preventDefault(); ouvrirModal('conditions');">conditions d'utilisation</a> et notre <a href="#" onclick="event.preventDefault(); ouvrirModal('confidentialite');">politique de confidentialité</a>.</p></div></div>`,
+            email: `<div class="modal-simple"><button type="button" class="btn-retour" onclick="ouvrirModal('connecter')">&larr; Retour</button><h3>Connexion par e-mail</h3><p>Saisissez votre adresse e-mail pour activer votre offre Trano.</p><form onsubmit="event.preventDefault(); ouvrirModal('succes');"><input type="email" class="input-auth" placeholder="exemple@email.com" required><button type="submit" class="btn-corail">Continuer</button></form></div>`,
+            google: `<div class="modal-simple"><button type="button" class="btn-retour" onclick="ouvrirModal('connecter')">&larr; Retour</button><h3>Se connecter avec Google</h3><p>Sélectionnez un compte pour accéder à <strong>Trano</strong></p><div class="compte-google" onclick="ouvrirModal('succes')"><span class="avatar-g">S</span><div><strong>Compte Étudiant</strong><br><small>etudiant@uca.ac.ma</small></div></div></div>`,
+            apple: `<div class="modal-simple"><button type="button" class="btn-retour" onclick="ouvrirModal('connecter')">&larr; Retour</button><h3>Identifiant Apple</h3><p>Utilisez votre compte Apple pour vous connecter à Trano.</p><form onsubmit="event.preventDefault(); ouvrirModal('succes');"><input type="email" class="input-auth" placeholder="E-mail ou identifiant Apple" required><button type="submit" class="btn-social btn-apple">Continuer</button></form></div>`,
+            succes: `<div class="modal-simple"><h3>Connexion réussie !</h3><p>Votre réduction de <strong>10 %</strong> a bien été activée sur votre compte Trano.</p><button type="button" class="btn-corail" onclick="overlay.style.display='none'">Profiter de mon offre</button></div>`,
+            modalites: `<div class="modal-simple" style="text-align: left; max-height: 70vh; overflow-y: auto;"><button type="button" class="btn-retour" onclick="ouvrirModal('info1')">&larr; Retour</button><h3>Modalités et conditions des offres Trano</h3><p><small>Dernière mise à jour : Décembre 2026</small></p><p>Les réductions promotionnelles Trano sont valables pour toute réservation de billet de train effectuée avant la fin du compte à rebours indiqué.</p><p><strong>1. Conditions d'éligibilité :</strong> L'offre est réservée aux utilisateurs créant un compte valide sur la plateforme Trano.</p><p><strong>2. Utilisation :</strong> La remise s'applique automatiquement lors du paiement et n'est pas cumulable avec d'autres promotions en cours.</p></div>`,
+            conditions: `<div class="modal-simple" style="text-align: left; max-height: 70vh; overflow-y: auto;"><button type="button" class="btn-retour" onclick="ouvrirModal('connecter')">&larr; Retour</button><h3>Conditions d'utilisation</h3><p><small>Dernière mise à jour : Décembre 2026</small></p><p>En créant un compte sur Trano, vous acceptez de fournir des informations exactes et d'utiliser la plateforme conformément aux règles en vigueur.</p><p><strong>1. Réservations :</strong> Trano facilite la réservation en ligne de vos trajets en train au Maroc.</p><p><strong>2. Compte utilisateur :</strong> Vous êtes responsable de la confidentialité de vos identifiants de connexion.</p></div>`,
+            confidentialite: `<div class="modal-simple" style="text-align: left; max-height: 70vh; overflow-y: auto;"><button type="button" class="btn-retour" onclick="ouvrirModal('connecter')">&larr; Retour</button><h3>Politique de confidentialité</h3><p><small>Dernière mise à jour : Décembre 2026</small></p><p>Vos données personnelles (adresse e-mail, historique de réservation) sont collectées uniquement pour gérer votre compte et activer vos réductions Trano.</p><p><strong>Protection des données :</strong> Vos informations ne sont jamais revendues à des tiers et vous pouvez demander leur suppression à tout moment.</p></div>`
         };
 
         function ouvrirModal(cle) {
@@ -2171,37 +2003,212 @@
             overlay.style.display = 'flex';
         }
 
-        boutonsModal.forEach(btn => {
-            btn.onclick = () => ouvrirModal(btn.dataset.modal);
-        });
-
+        boutonsModal.forEach(btn => btn.onclick = () => ouvrirModal(btn.dataset.modal));
         btnClose.onclick = () => overlay.style.display = 'none';
-        overlay.onclick = (e) => {
-            if (e.target === overlay) overlay.style.display = 'none';
-        };
+        overlay.onclick = (e) => { if (e.target === overlay) overlay.style.display = 'none'; };
 
         const chronos = document.querySelectorAll('.chrono');
         chronos.forEach(chrono => {
             const spans = chrono.querySelectorAll('span');
             setInterval(() => {
-                let j = parseInt(spans[0].textContent);
-                let h = parseInt(spans[1].textContent);
-                let m = parseInt(spans[2].textContent);
-                let s = parseInt(spans[3].textContent);
-
+                let j = parseInt(spans[0].textContent), h = parseInt(spans[1].textContent), m = parseInt(spans[2].textContent), s = parseInt(spans[3].textContent);
                 s--;
                 if (s < 0) { s = 59; m--; }
                 if (m < 0) { m = 59; h--; }
                 if (h < 0) { h = 23; j--; }
-
                 if (j >= 0) {
-                    spans[0].textContent = j;
-                    spans[1].textContent = h;
-                    spans[2].textContent = m;
-                    spans[3].textContent = s;
+                    spans[0].textContent = j; spans[1].textContent = h; spans[2].textContent = m; spans[3].textContent = s;
                 }
             }, 1000);
         });
+
+        const translations = {
+            fr: {
+                nav_search: "Réserver",
+                nav_offers: "Offres",
+                nav_app: "AppTrano",
+                nav_login: "Login",
+                welcome: "Bienvenue sur",
+                subtitle: "Réservez simplement vos trajets en train au Maroc avec Trano",
+                city_marrakech: "Marrakech, Maroc",
+                city_casablanca: "Casablanca, Maroc",
+                city_rabat: "Rabat, Maroc",
+                city_tanger: "Tanger, Maroc",
+                city_fes: "Fès, Maroc",
+                city_meknes: "Meknès, Maroc",
+                add_return: "+ Ajouter retour",
+                pax_1: "1 voyageur",
+                pax_2: "2 voyageurs",
+                pax_3: "3 voyageurs",
+                pax_4: "4 voyageurs",
+                class_2: "2ème classe",
+                class_1: "1ère classe",
+                search_btn: "Rechercher",
+                find_stay: "Trouver un hébergement",
+                offers_title: "Offres Trano",
+                offers_desc: "Découvrez des offres Trano exclusives avec des prix avantageux sur vos billets de <strong>train au Maroc</strong>, sans bouger de chez vous !",
+                card1_title: "Offre Spéciale Voyage",
+                card1_desc: "J'économise 10 % immédiatement",
+                card1_btn: "Mon offre",
+                card2_title: "10 % de réduction",
+                card2_desc: "Sur votre prochain trajet en train",
+                card2_btn: "Utiliser cette remise",
+                card3_title: "Vivez pleinement l'expérience Trano",
+                card3_desc: "Connectez-vous pour bénéficier des meilleurs tarifs et gérer vos billets en un clic.",
+                card3_btn: "Se connecter",
+                card4_title: "Recommandez des amis et gagnez",
+                card4_desc: "Voyagez plus, dépensez moins : parrainez vos proches et gagnez jusqu'à 100 DH.",
+                card4_btn: "+ d'infos",
+                unit_days: "jours",
+                unit_hours: "heures",
+                unit_min: "min",
+                unit_sec: "sec",
+                qr_sub: "Votre billet électronique",
+                qr_scan: "Scannez votre QR Code",
+                app_title: "Notre application gratuite",
+                app_desc: "Découvrez Trano, votre solution simple pour réserver et organiser vos voyages en train.",
+                feat_1: "Billets électroniques",
+                feat_2: "Réservation facile",
+                feat_3: "Info-trafic en temps réel"
+            },
+            en: {
+                nav_search: "Book",
+                nav_offers: "Offers",
+                nav_app: "AppTrano",
+                nav_login: "Login",
+                welcome: "Welcome to",
+                subtitle: "Book your train trips across Morocco easily with Trano",
+                city_marrakech: "Marrakesh, Morocco",
+                city_casablanca: "Casablanca, Morocco",
+                city_rabat: "Rabat, Morocco",
+                city_tanger: "Tangier, Morocco",
+                city_fes: "Fez, Morocco",
+                city_meknes: "Meknes, Morocco",
+                add_return: "+ Add return",
+                pax_1: "1 passenger",
+                pax_2: "2 passengers",
+                pax_3: "3 passengers",
+                pax_4: "4 passengers",
+                class_2: "2nd class",
+                class_1: "1st class",
+                search_btn: "Search",
+                find_stay: "Find accommodation",
+                offers_title: "Trano Offers",
+                offers_desc: "Discover exclusive Trano deals with great prices on your <strong>train tickets in Morocco</strong>, right from home!",
+                card1_title: "Special Travel Offer",
+                card1_desc: "Save 10% immediately",
+                card1_btn: "My offer",
+                card2_title: "10% Discount",
+                card2_desc: "On your next train journey",
+                card2_btn: "Use this discount",
+                card3_title: "Get the full Trano experience",
+                card3_desc: "Log in to access the best fares and manage your tickets in one click.",
+                card3_btn: "Log in",
+                card4_title: "Refer friends and earn",
+                card4_desc: "Travel more, spend less: refer your friends and earn up to 100 MAD.",
+                card4_btn: "+ More info",
+                unit_days: "days",
+                unit_hours: "hours",
+                unit_min: "min",
+                unit_sec: "sec",
+                qr_sub: "Your e-ticket",
+                qr_scan: "Scan your QR Code",
+                app_title: "Our free app",
+                app_desc: "Discover Trano, your simple solution to book and organize your train journeys.",
+                feat_1: "Electronic tickets",
+                feat_2: "Easy booking",
+                feat_3: "Real-time traffic info"
+            },
+            ar: {
+                nav_search: "احجز",
+                nav_offers: "العروض",
+                nav_app: "تطبيق ترانو",
+                nav_login: "تسجيل الدخول",
+                welcome: "مرحبا بكم في",
+                subtitle: "احجز رحلات القطار في المغرب بسهولة مع ترانو",
+                city_marrakech: "مراكش، المغرب",
+                city_casablanca: "الدار البيضاء، المغرب",
+                city_rabat: "الرباط، المغرب",
+                city_tanger: "طنجة، المغرب",
+                city_fes: "فاس، المغرب",
+                city_meknes: "مكناس، المغرب",
+                add_return: "+ إضافة العودة",
+                pax_1: "مسافر واحد",
+                pax_2: "مسافران",
+                pax_3: "3 مسافرين",
+                pax_4: "4 مسافرين",
+                class_2: "الدرجة الثانية",
+                class_1: "الدرجة الأولى",
+                search_btn: "بحث",
+                find_stay: "البحث عن إقامة",
+                offers_title: "عروض ترانو",
+                offers_desc: "اكتشف عروض ترانو الحصرية بأسعار مميزة على تذاكر <strong>القطار في المغرب</strong> وأنت في منزلك!",
+                card1_title: "عرض السفر الخاص",
+                card1_desc: "وفر 10% فورا على رحلتك",
+                card1_btn: "عرضي",
+                card2_title: "خصم 10%",
+                card2_desc: "على رحلتك القادمة بالقطار",
+                card2_btn: "استخدم هذا الخصم",
+                card3_title: "عش تجربة ترانو الكاملة",
+                card3_desc: "سجل الدخول للاستفادة من أفضل الأسعار وإدارة تذاكرك بنقرة واحدة.",
+                card3_btn: "تسجيل الدخول",
+                card4_title: "ادعُ أصدقاءك واربح",
+                card4_desc: "سافر أكثر وأنفق أقل: ادعُ أصدقاءك واربح حتى 100 درهم.",
+                card4_btn: "+ المزيد",
+                unit_days: "أيام",
+                unit_hours: "ساعات",
+                unit_min: "دقائق",
+                unit_sec: "ثوان",
+                qr_sub: "تذكرتك الإلكترونية",
+                qr_scan: "امسح رمز الاستجابة السريعة",
+                app_title: "تطبيقنا المجاني",
+                app_desc: "اكتشف ترانو، حلك البسيط لحجز وتنظيم رحلاتك بالقطار.",
+                feat_1: "تذاكر إلكترونية",
+                feat_2: "حجز سهل وسريع",
+                feat_3: "معلومات حركة القطارات مباشرة"
+            }
+        };
+
+        const langSelect = document.getElementById("langSelect");
+        let currentLang = localStorage.getItem("trano_lang") || "fr";
+
+        function applyLanguage(lang) {
+            const scrollPos = window.scrollY;
+            currentLang = translations[lang] ? lang : "fr";
+            const dict = translations[currentLang];
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+
+            document.querySelectorAll("[data-i18n]").forEach((el) => {
+                const key = el.getAttribute("data-i18n");
+                if (dict[key]) el.textContent = dict[key];
+            });
+
+            document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+                const key = el.getAttribute("data-i18n-html");
+                if (dict[key]) el.innerHTML = dict[key];
+            });
+
+            document.querySelectorAll("[data-i18n-val]").forEach((el) => {
+                const key = el.getAttribute("data-i18n-val");
+                if (dict[key]) el.value = dict[key];
+            });
+
+            if (dateRetour === "") {
+                btnRetour.value = dict.add_return;
+            }
+
+            window.scrollTo(0, scrollPos);
+        }
+
+        if (langSelect) {
+            langSelect.value = currentLang;
+            langSelect.addEventListener("change", (e) => {
+                localStorage.setItem("trano_lang", e.target.value);
+                applyLanguage(e.target.value);
+            });
+        }
+        applyLanguage(currentLang);
     </script>
 </body>
 

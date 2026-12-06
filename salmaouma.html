@@ -494,20 +494,43 @@
         }
 
         @keyframes flottementDoux {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-6px); }
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-6px);
+            }
         }
 
         @keyframes trajetContainer {
-            0% { transform: scale(1.1) translate(0px, 0px); }
-            50% { transform: scale(1.18) translate(-18px, -6px); }
-            100% { transform: scale(1.1) translate(0px, 0px); }
+            0% {
+                transform: scale(1.1) translate(0px, 0px);
+            }
+
+            50% {
+                transform: scale(1.18) translate(-18px, -6px);
+            }
+
+            100% {
+                transform: scale(1.1) translate(0px, 0px);
+            }
         }
 
         @keyframes trajetCarte1 {
-            0% { transform: scale(1.08) translate(0px, 0px); }
-            50% { transform: scale(1.15) translate(-12px, -4px); }
-            100% { transform: scale(1.08) translate(0px, 0px); }
+            0% {
+                transform: scale(1.08) translate(0px, 0px);
+            }
+
+            50% {
+                transform: scale(1.15) translate(-12px, -4px);
+            }
+
+            100% {
+                transform: scale(1.08) translate(0px, 0px);
+            }
         }
 
         .trano-offres-container {
@@ -819,10 +842,21 @@
             transition: all 0.25s ease;
         }
 
-        #s1:checked~.slides { transform: translateX(0px); }
-        #s2:checked~.slides { transform: translateX(-396px); }
-        #s3:checked~.slides { transform: translateX(-792px); }
-        #s4:checked~.slides { transform: translateX(-1188px); }
+        #s1:checked~.slides {
+            transform: translateX(0px);
+        }
+
+        #s2:checked~.slides {
+            transform: translateX(-396px);
+        }
+
+        #s3:checked~.slides {
+            transform: translateX(-792px);
+        }
+
+        #s4:checked~.slides {
+            transform: translateX(-1188px);
+        }
 
         #s1:checked~.la label[for="s1"],
         #s2:checked~.la label[for="s2"],
@@ -858,8 +892,13 @@
             transform: translateY(-50%) scale(1.08);
         }
 
-        .prev { left: -20px; }
-        .next { right: -20px; }
+        .prev {
+            left: -20px;
+        }
+
+        .next {
+            right: -20px;
+        }
 
         .app-section {
             width: 92%;
@@ -922,8 +961,13 @@
         }
 
         @keyframes scan {
-            from { top: 0; }
-            to { top: 98%; }
+            from {
+                top: 0;
+            }
+
+            to {
+                top: 98%;
+            }
         }
 
         .scan-text {
@@ -1078,9 +1122,17 @@
             gap: 14px;
         }
 
-        .modal-titre-res { margin: 8px 0 16px; }
-        .modal-paiement-box { text-align: left; }
-        .modal-titre-paie { margin: 6px 0 14px; }
+        .modal-titre-res {
+            margin: 8px 0 16px;
+        }
+
+        .modal-paiement-box {
+            text-align: left;
+        }
+
+        .modal-titre-paie {
+            margin: 6px 0 14px;
+        }
 
         .erreur-visa {
             display: none;
@@ -1174,7 +1226,9 @@
             border: 1px solid #cbd5e1;
         }
 
-        .btn-google:hover { background-color: #f8fafc; }
+        .btn-google:hover {
+            background-color: #f8fafc;
+        }
 
         .btn-apple {
             background-color: #0f172a;
@@ -1182,7 +1236,9 @@
             border: none;
         }
 
-        .btn-apple:hover { background-color: #1e293b; }
+        .btn-apple:hover {
+            background-color: #1e293b;
+        }
 
         .legal-text {
             font-size: 11px;
@@ -1226,7 +1282,9 @@
             cursor: pointer;
         }
 
-        .compte-google:hover { background-color: #f8fafc; }
+        .compte-google:hover {
+            background-color: #f8fafc;
+        }
 
         .avatar-g {
             width: 36px;
@@ -1261,10 +1319,25 @@
             padding-bottom: 8px;
         }
 
-        .recap-ligne:last-child { border-bottom: none; padding-bottom: 0; }
-        .recap-ligne strong { color: var(--trano-bleu-fonce); font-weight: 700; }
-        .recap-ligne.total { margin-top: 4px; font-size: 16px; }
-        .recap-ligne.total strong { color: #c94a53; font-size: 20px; }
+        .recap-ligne:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .recap-ligne strong {
+            color: var(--trano-bleu-fonce);
+            font-weight: 700;
+        }
+
+        .recap-ligne.total {
+            margin-top: 4px;
+            font-size: 16px;
+        }
+
+        .recap-ligne.total strong {
+            color: #c94a53;
+            font-size: 20px;
+        }
 
         .option-visa {
             display: flex;
@@ -1280,7 +1353,12 @@
             font-size: 14px;
         }
 
-        .visa-gauche { display: flex; align-items: center; gap: 10px; }
+        .visa-gauche {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
         .radio-visa {
             width: 16px;
             height: 16px;
@@ -1308,9 +1386,18 @@
             margin-top: 8px;
         }
 
-        #form-visa .input-auth { margin: 5px 0 10px; }
-        .ligne-visa { display: flex; gap: 12px; }
-        .ligne-visa>div { flex: 1; }
+        #form-visa .input-auth {
+            margin: 5px 0 10px;
+        }
+
+        .ligne-visa {
+            display: flex;
+            gap: 12px;
+        }
+
+        .ligne-visa>div {
+            flex: 1;
+        }
 
         .icone-succes {
             width: 56px;
@@ -1326,10 +1413,23 @@
             justify-content: center;
         }
 
-        [dir="rtl"] .champ:first-child { border-radius: 0 8px 8px 0; }
-        [dir="rtl"] .champ:last-child { border-radius: 8px 0 0 8px; }
-        [dir="rtl"] .bouton-date { text-align: right; }
-        [dir="rtl"] .icone { margin-right: 0; margin-left: 8px; }
+        [dir="rtl"] .champ:first-child {
+            border-radius: 0 8px 8px 0;
+        }
+
+        [dir="rtl"] .champ:last-child {
+            border-radius: 8px 0 0 8px;
+        }
+
+        [dir="rtl"] .bouton-date {
+            text-align: right;
+        }
+
+        [dir="rtl"] .icone {
+            margin-right: 0;
+            margin-left: 8px;
+        }
+
         [dir="rtl"] .carte2,
         [dir="rtl"] .carte3,
         [dir="rtl"] .carte4 {
@@ -1338,14 +1438,34 @@
             padding-right: 24px;
             padding-left: 135px;
         }
-        [dir="rtl"] .carte-offre .btn-info { right: auto; left: 14px; }
-        [dir="rtl"] #s2:checked~.slides { transform: translateX(396px); }
-        [dir="rtl"] #s3:checked~.slides { transform: translateX(792px); }
-        [dir="rtl"] #s4:checked~.slides { transform: translateX(1188px); }
-        [dir="rtl"] .modal-split { text-align: right; }
-        [dir="rtl"] .recap-details { text-align: right; }
+
+        [dir="rtl"] .carte-offre .btn-info {
+            right: auto;
+            left: 14px;
+        }
+
+        [dir="rtl"] #s2:checked~.slides {
+            transform: translateX(396px);
+        }
+
+        [dir="rtl"] #s3:checked~.slides {
+            transform: translateX(792px);
+        }
+
+        [dir="rtl"] #s4:checked~.slides {
+            transform: translateX(1188px);
+        }
+
+        [dir="rtl"] .modal-split {
+            text-align: right;
+        }
+
+        [dir="rtl"] .recap-details {
+            text-align: right;
+        }
 
         @media screen and (max-width: 950px) {
+
             .trano-offres-container,
             .app-section {
                 flex-direction: column;
@@ -1364,16 +1484,25 @@
         }
 
         @media screen and (max-width: 800px) {
+
             .ligne,
             .barre {
                 flex-direction: column;
             }
 
             .champ:first-child,
-            [dir="rtl"] .champ:first-child { border-radius: 8px 8px 0 0; }
+            [dir="rtl"] .champ:first-child {
+                border-radius: 8px 8px 0 0;
+            }
+
             .champ:last-child,
-            [dir="rtl"] .champ:last-child { border-radius: 0 0 8px 8px; }
-            #btn-rechercher { height: 52px; }
+            [dir="rtl"] .champ:last-child {
+                border-radius: 0 0 8px 8px;
+            }
+
+            #btn-rechercher {
+                height: 52px;
+            }
 
             #calendrier {
                 width: calc(100% - 44px);
@@ -1381,9 +1510,21 @@
                 overflow: auto;
             }
 
-            .deux-mois { flex-direction: column; gap: 20px; }
-            .train { flex-direction: column; text-align: center; gap: 12px; }
-            .droite { flex-direction: column; gap: 10px; }
+            .deux-mois {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .train {
+                flex-direction: column;
+                text-align: center;
+                gap: 12px;
+            }
+
+            .droite {
+                flex-direction: column;
+                gap: 10px;
+            }
         }
     </style>
 </head>
@@ -1396,7 +1537,8 @@
                 <a href="#reservation" class="btn" data-i18n="nav_search">Réserver</a>
                 <a href="#offres" class="btn" data-i18n="nav_offers">Offres</a>
                 <a href="#app-section" class="btn" data-i18n="nav_app">AppTrano</a>
-                <button type="button" class="btn open-modal-btn" data-modal="connecter" data-i18n="nav_login">Login</button>
+                <button type="button" class="btn open-modal-btn" data-modal="connecter"
+                    data-i18n="nav_login">Login</button>
                 <select id="langSelect" aria-label="Langue">
                     <option value="fr">Français</option>
                     <option value="en">English</option>
@@ -1408,7 +1550,8 @@
         <section class="hero-tranos">
             <div class="hero-omio-content">
                 <h1><span data-i18n="welcome">Bienvenue sur</span> <span>Trano</span></h1>
-                <p class="subtitle" data-i18n="subtitle">Réservez simplement vos trajets en train au Maroc avec Trano</p>
+                <p class="subtitle" data-i18n="subtitle">Réservez simplement vos trajets en train au Maroc avec Trano
+                </p>
             </div>
         </section>
     </div>
@@ -1481,7 +1624,8 @@
         <img src="container.jfif" alt="" class="bg-live-container">
         <div class="trano-offres-text">
             <h3 data-i18n="offers_title">Offres Trano</h3>
-            <p data-i18n-html="offers_desc">Découvrez des offres Trano exclusives avec des prix avantageux sur vos billets de <strong>train au Maroc</strong>, sans bouger de chez vous !</p>
+            <p data-i18n-html="offers_desc">Découvrez des offres Trano exclusives avec des prix avantageux sur vos
+                billets de <strong>train au Maroc</strong>, sans bouger de chez vous !</p>
         </div>
 
         <div class="slider-wrapper">
@@ -1512,7 +1656,8 @@
                         <button type="button" class="btn-info" data-modal="info2">i</button>
                         <h4 data-i18n="card2_title">10 % de réduction</h4>
                         <p data-i18n="card2_desc">Sur votre prochain trajet en train</p>
-                        <button type="button" data-modal="connecter" data-i18n="card2_btn">Utiliser cette remise</button>
+                        <button type="button" data-modal="connecter" data-i18n="card2_btn">Utiliser cette
+                            remise</button>
                         <div class="chrono">
                             <div class="bloc-temps"><span>31</span><small data-i18n="unit_days">jours</small></div>
                             <div class="bloc-temps"><span>18</span><small data-i18n="unit_hours">heures</small></div>
@@ -1523,13 +1668,15 @@
 
                     <article class="carte-offre carte3">
                         <h4 data-i18n="card3_title">Vivez pleinement l'expérience Trano</h4>
-                        <p data-i18n="card3_desc">Connectez-vous pour bénéficier des meilleurs tarifs et gérer vos billets en un clic.</p>
+                        <p data-i18n="card3_desc">Connectez-vous pour bénéficier des meilleurs tarifs et gérer vos
+                            billets en un clic.</p>
                         <button type="button" data-modal="connecter" data-i18n="card3_btn">Se connecter</button>
                     </article>
 
                     <article class="carte-offre carte4">
                         <h4 data-i18n="card4_title">Recommandez des amis et gagnez</h4>
-                        <p data-i18n="card4_desc">Voyagez plus, dépensez moins : parrainez vos proches et gagnez jusqu'à 100 DH.</p>
+                        <p data-i18n="card4_desc">Voyagez plus, dépensez moins : parrainez vos proches et gagnez jusqu'à
+                            100 DH.</p>
                         <button type="button" data-modal="parrainez" data-i18n="card4_btn">+ d'infos</button>
                     </article>
                 </div>
@@ -1590,9 +1737,12 @@
 
             <div class="recap-details">
                 <div class="recap-ligne"><span>Train :</span><strong id="recap-type">Train rapide</strong></div>
-                <div class="recap-ligne"><span>Trajet :</span><strong id="recap-trajet">Marrakech &rarr; Casablanca</strong></div>
-                <div class="recap-ligne"><span>Date &amp; Heure :</span><strong id="recap-date">sam. 05 déc. à 06:30</strong></div>
-                <div class="recap-ligne"><span>Passagers :</span><strong id="recap-passagers">1 voyageur • 2ème classe</strong></div>
+                <div class="recap-ligne"><span>Trajet :</span><strong id="recap-trajet">Marrakech &rarr;
+                        Casablanca</strong></div>
+                <div class="recap-ligne"><span>Date &amp; Heure :</span><strong id="recap-date">sam. 05 déc. à
+                        06:30</strong></div>
+                <div class="recap-ligne"><span>Passagers :</span><strong id="recap-passagers">1 voyageur • 2ème
+                        classe</strong></div>
                 <div class="recap-ligne total"><span>Prix total :</span><strong id="recap-prix">95 MAD</strong></div>
             </div>
 
@@ -1621,7 +1771,8 @@
                 <input type="text" class="input-auth" id="visa-nom" placeholder="Ex: SALMA BENALI" required>
 
                 <label class="label-paie">Numéro de carte Visa</label>
-                <input type="text" class="input-auth" id="visa-num" placeholder="4532 •••• •••• ••••" maxlength="19" required>
+                <input type="text" class="input-auth" id="visa-num" placeholder="4532 •••• •••• ••••" maxlength="19"
+                    required>
 
                 <div class="ligne-visa">
                     <div>
@@ -1630,7 +1781,8 @@
                     </div>
                     <div>
                         <label class="label-paie">CVV</label>
-                        <input type="password" class="input-auth" id="visa-cvv" placeholder="123" maxlength="3" required>
+                        <input type="password" class="input-auth" id="visa-cvv" placeholder="123" maxlength="3"
+                            required>
                     </div>
                 </div>
 
@@ -1935,13 +2087,39 @@
                 msgErreur.style.display = 'block';
                 return;
             }
+
+            var trajetTxt = document.getElementById('recap-trajet').textContent.split(' → ');
+            var dateHeureTxt = document.getElementById('recap-date').textContent.split(' à ');
+            var passagersTxt = document.getElementById('recap-passagers').textContent.split(' • ');
+            var refGeneree = "TR-" + Math.floor(1000 + Math.random() * 9000);
+
+            const nouvelleReservation = {
+                ref: refGeneree,
+                titulaire: document.getElementById('visa-nom').value.trim(),
+                depart: trajetTxt[0] || champDepart.value,
+                arrivee: trajetTxt[1] || champArrivee.value,
+                date: dateHeureTxt[0] || "",
+                heure: dateHeureTxt[1] || "",
+                train: document.getElementById('recap-type').textContent,
+                classe: passagersTxt[1] || "2ème classe",
+                passagers: passagersTxt[0] || "1 voyageur",
+                prix: document.getElementById('recap-prix').textContent
+            };
+
+            const liste = JSON.parse(localStorage.getItem('trano_reservations')) || [];
+            liste.push(nouvelleReservation);
+            localStorage.setItem('trano_reservations', JSON.stringify(liste));
+
+            document.querySelector('#confirmation-paiement p').innerHTML =
+                "Votre billet Trano (Dossier <strong>" + refGeneree + "</strong>) a bien été réservé avec votre carte Visa. Bon voyage !";
+
             msgErreur.style.display = 'none';
             this.style.display = 'none';
             document.getElementById('confirmation-paiement').style.display = 'block';
         };
 
         document.getElementById('fermer-modal-paie').onclick =
-        document.getElementById('btn-terminer-paie').onclick = () => document.getElementById('modal-paiement').style.display = 'none';
+            document.getElementById('btn-terminer-paie').onclick = () => document.getElementById('modal-paiement').style.display = 'none';
         document.getElementById('modal-paiement').onclick = function (e) { if (e.target === this) this.style.display = 'none'; };
 
         function rechercher() {

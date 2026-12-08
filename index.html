@@ -892,6 +892,56 @@
             margin-bottom: 25px;
             text-shadow: none;
         }
+
+        /* ===== FOOTER ===== */
+        .site-footer {
+            background: #0f294a;
+            color: #cbd5e1;
+            padding: 40px 8% 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .site-footer h3 {
+            color: #ffffff;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .site-footer ul {
+            list-style: none;
+        }
+
+        .site-footer li {
+            margin-bottom: 8px;
+        }
+
+        .site-footer a,
+        .site-footer button {
+            color: #cbd5e1;
+            background: none;
+            border: none;
+            font: inherit;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .site-footer a:hover,
+        .site-footer button:hover {
+            color: #f26d78;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            margin-top: 30px;
+            padding-top: 16px;
+            text-align: center;
+            font-size: 14px;
+        }
     </style>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -935,25 +985,81 @@
             <div class="boraq-info">
                 <h2 data-i18n="boraq_title">Al Boraq — Grande Vitesse</h2>
                 <p data-i18n="boraq_desc">Le premier train à grande vitesse d'Afrique relie Tanger et Casablanca en
-                    environ
-                    2h10, atteignant jusqu'à 320 km/h.</p>
+                    environ 2h10, atteignant jusqu'à 320 km/h.</p>
                 <ul class="boraq-specs">
-                    <li><strong data-i18n="spec_inaug_label">Inauguration :</strong> <span data-i18n="spec_inaug_val">15
-                            novembre
-                            2018</span></li>
-                    <li><strong data-i18n="spec_speed_label">Vitesse max :</strong> <span data-i18n="spec_speed_val">320
-                            km/h
-                            (Tanger – Kénitra)</span></li>
+                    <li><strong data-i18n="spec_inaug_label">Inauguration :</strong> <span
+                            data-i18n="spec_inaug_val">15 novembre 2018</span></li>
+                    <li><strong data-i18n="spec_speed_label">Vitesse max :</strong> <span
+                            data-i18n="spec_speed_val">320 km/h (Tanger – Kénitra)</span></li>
                     <li><strong data-i18n="spec_stations_label">Gares :</strong> <span
-                            data-i18n="spec_stations_val">Tanger-Ville,
-                            Kénitra, Rabat-Agdal, Casa-Voyageurs</span></li>
-                    <li><strong data-i18n="spec_comfort_label">À bord :</strong> <span data-i18n="spec_comfort_val">1ère
-                            et 2ème
-                            classe, climatisation, prises électriques</span></li>
+                            data-i18n="spec_stations_val">Tanger-Ville, Kénitra, Rabat-Agdal, Casa-Voyageurs</span></li>
+                    <li><strong data-i18n="spec_comfort_label">À bord :</strong> <span
+                            data-i18n="spec_comfort_val">1ère et 2ème classe, climatisation, prises électriques</span></li>
                 </ul>
             </div>
         </div>
     </section>
+
+    <section id="app-section" class="app-section">
+        <div class="qr-card">
+            <h2>Trano</h2>
+            <p class="subtitle" data-i18n="qr_sub">Votre billet électronique</p>
+            <div class="qr-container">
+                <img src="index0.png" alt="QR Code" class="qr-image">
+                <div class="scan-line"></div>
+            </div>
+            <p class="scan-text" data-i18n="qr_scan">Scannez votre QR Code</p>
+        </div>
+
+        <div class="app-info">
+            <h1 data-i18n="app_title">Notre application gratuite</h1>
+            <p class="description" data-i18n="app_desc">
+                Découvrez Trano, votre solution simple pour réserver et organiser vos voyages en train.
+            </p>
+            <ul class="features">
+                <li>▦ &nbsp; <span data-i18n="feat_1">Billets électroniques</span></li>
+                <li>◉ &nbsp; <span data-i18n="feat_2">Réservation facile</span></li>
+                <li>◷ &nbsp; <span data-i18n="feat_3">Info-trafic en temps réel</span></li>
+            </ul>
+            <div class="store-buttons">
+                <a href="https://www.apple.com/app-store/" target="_blank" class="store-btn"> App Store</a>
+                <a href="https://play.google.com/store" target="_blank" class="store-btn">▶ Google Play</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div>
+                <h3>Trano</h3>
+                <p data-i18n="footer_slogan">Le Maroc, à votre rythme</p>
+                <p><a href="mailto:trano@gmail.com">trano@gmail.com</a></p>
+            </div>
+            <div>
+                <h3 data-i18n="footer_links">Liens rapides</h3>
+                <ul>
+                    <li><a href="#accueil" data-i18n="footer_home">Accueil</a></li>
+                    <li><a href="#boraq-section" data-i18n="discover_boraq">Découvrir Al Boraq</a></li>
+                    <li><a href="#app-section" data-i18n="nav_app">AppTrano</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 data-i18n="footer_legal">Informations légales</h3>
+                <ul>
+                    <li><button type="button" onclick="ouvrirModal('conditions')" data-i18n="footer_terms">Conditions
+                            d'utilisation</button></li>
+                    <li><button type="button" onclick="ouvrirModal('confidentialite')"
+                            data-i18n="footer_privacy">Politique de confidentialité</button></li>
+                </ul>
+            </div>
+            <div>
+                <h3 data-i18n="footer_contact">Contact</h3>
+                <p><a href="mailto:trano@gmail.com">trano@gmail.com</a></p>
+                <p data-i18n="footer_city">Marrakech, Maroc</p>
+            </div>
+        </div>
+        <p class="footer-bottom" data-i18n="footer_rights">© 2026 Trano — Groupe 1. Tous droits réservés.</p>
+    </footer>
 
     <div id="modalOverlay" class="modal-overlay" aria-hidden="true">
         <div class="modal-box">
@@ -990,6 +1096,15 @@
                 feat_1: "Billets électroniques",
                 feat_2: "Réservation facile",
                 feat_3: "Info-trafic en temps réel",
+                footer_slogan: "Le Maroc, à votre rythme",
+                footer_links: "Liens rapides",
+                footer_home: "Accueil",
+                footer_legal: "Informations légales",
+                footer_terms: "Conditions d'utilisation",
+                footer_privacy: "Politique de confidentialité",
+                footer_contact: "Contact",
+                footer_city: "Marrakech, Maroc",
+                footer_rights: "© 2026 Trano — Groupe 1. Tous droits réservés.",
                 res_new_search: "← Nouvelle recherche",
                 res_booked_title: "Vos billets réservés",
                 res_account: "Compte associé :",
@@ -998,25 +1113,8 @@
                 res_confirmed: "Confirmé",
                 res_at: "à",
                 default_tickets: [
-                    {
-                        depart: "Tanger-Ville",
-                        arrivee: "Casa-Voyageurs",
-                        date: "12 Décembre 2026",
-                        heure: "09:00",
-                        train: "Al Boraq",
-                        classe: "1ère classe",
-                        prix: "249 DH"
-                    },
-                    {
-                        ref: "TR-8921",
-                        depart: "Rabat-Agdal",
-                        arrivee: "Marrakech",
-                        date: "20 Décembre 2026",
-                        heure: "14:15",
-                        train: "Al Atlas",
-                        classe: "2ème classe",
-                        prix: "145 DH"
-                    }
+                    { depart: "Tanger-Ville", arrivee: "Casa-Voyageurs", date: "12 Décembre 2026", heure: "09:00", train: "Al Boraq", classe: "1ère classe", prix: "249 DH" },
+                    { ref: "TR-8921", depart: "Rabat-Agdal", arrivee: "Marrakech", date: "20 Décembre 2026", heure: "14:15", train: "Al Atlas", classe: "2ème classe", prix: "145 DH" }
                 ],
                 modals: {
                     reservations: `<div class="modal-simple"><h3>Vos réservations</h3><p>Saisissez votre numéro de dossier et votre e-mail pour afficher vos billets de train.</p><form onsubmit="afficherReservations(event)"><input type="text" id="resRef" class="input-auth" placeholder="Référence de réservation (ex: TR-4589)" required><input type="email" id="resEmail" class="input-auth" placeholder="Adresse e-mail utilisée" required><button type="submit" class="btn-corail">Retrouver ma réservation</button></form><p class="legal-text">Vous avez un compte Trano ? <a href="#" onclick="event.preventDefault(); ouvrirModal('login');">Connectez-vous ici</a> pour voir tous vos trajets.</p></div>`,
@@ -1057,6 +1155,15 @@
                 feat_1: "Electronic tickets",
                 feat_2: "Easy booking",
                 feat_3: "Real-time traffic info",
+                footer_slogan: "Morocco, at your own pace",
+                footer_links: "Quick links",
+                footer_home: "Home",
+                footer_legal: "Legal",
+                footer_terms: "Terms of use",
+                footer_privacy: "Privacy policy",
+                footer_contact: "Contact",
+                footer_city: "Marrakesh, Morocco",
+                footer_rights: "© 2026 Trano — Group 1. All rights reserved.",
                 res_new_search: "← New search",
                 res_booked_title: "Your booked tickets",
                 res_account: "Associated account:",
@@ -1065,25 +1172,8 @@
                 res_confirmed: "Confirmed",
                 res_at: "at",
                 default_tickets: [
-                    {
-                        depart: "Tangier-Ville",
-                        arrivee: "Casa-Voyageurs",
-                        date: "December 12, 2026",
-                        heure: "09:00",
-                        train: "Al Boraq",
-                        classe: "1st class",
-                        prix: "249 MAD"
-                    },
-                    {
-                        ref: "TR-8921",
-                        depart: "Rabat-Agdal",
-                        arrivee: "Marrakesh",
-                        date: "December 20, 2026",
-                        heure: "14:15",
-                        train: "Al Atlas",
-                        classe: "2nd class",
-                        prix: "145 MAD"
-                    }
+                    { depart: "Tangier-Ville", arrivee: "Casa-Voyageurs", date: "December 12, 2026", heure: "09:00", train: "Al Boraq", classe: "1st class", prix: "249 MAD" },
+                    { ref: "TR-8921", depart: "Rabat-Agdal", arrivee: "Marrakesh", date: "December 20, 2026", heure: "14:15", train: "Al Atlas", classe: "2nd class", prix: "145 MAD" }
                 ],
                 modals: {
                     reservations: `<div class="modal-simple"><h3>Your bookings</h3><p>Enter your booking reference and email address to view your train tickets.</p><form onsubmit="afficherReservations(event)"><input type="text" id="resRef" class="input-auth" placeholder="Booking reference (e.g. TR-4589)" required><input type="email" id="resEmail" class="input-auth" placeholder="Email address used" required><button type="submit" class="btn-corail">Find my booking</button></form><p class="legal-text">Have a Trano account? <a href="#" onclick="event.preventDefault(); ouvrirModal('login');">Log in here</a> to see all your trips.</p></div>`,
@@ -1124,6 +1214,15 @@
                 feat_1: "تذاكر إلكترونية",
                 feat_2: "حجز سهل وسريع",
                 feat_3: "معلومات حركة القطارات مباشرة",
+                footer_slogan: "المغرب على إيقاعك",
+                footer_links: "روابط سريعة",
+                footer_home: "الرئيسية",
+                footer_legal: "معلومات قانونية",
+                footer_terms: "شروط الاستخدام",
+                footer_privacy: "سياسة الخصوصية",
+                footer_contact: "اتصل بنا",
+                footer_city: "مراكش، المغرب",
+                footer_rights: "© 2026 ترانو — المجموعة 1. جميع الحقوق محفوظة.",
                 res_new_search: "→ بحث جديد",
                 res_booked_title: "تذاكرك المحجوزة",
                 res_account: "الحساب المرتبط :",
@@ -1132,25 +1231,8 @@
                 res_confirmed: "مؤكد",
                 res_at: "على الساعة",
                 default_tickets: [
-                    {
-                        depart: "طنجة المدينة",
-                        arrivee: "الدار البيضاء المسافرون",
-                        date: "12 ديسمبر 2026",
-                        heure: "09:00",
-                        train: "البراق",
-                        classe: "الدرجة الأولى",
-                        prix: "249 درهم"
-                    },
-                    {
-                        ref: "TR-8921",
-                        depart: "الرباط أكدال",
-                        arrivee: "مراكش",
-                        date: "20 ديسمبر 2026",
-                        heure: "14:15",
-                        train: "الأطلس",
-                        classe: "الدرجة الثانية",
-                        prix: "145 درهم"
-                    }
+                    { depart: "طنجة المدينة", arrivee: "الدار البيضاء المسافرون", date: "12 ديسمبر 2026", heure: "09:00", train: "البراق", classe: "الدرجة الأولى", prix: "249 درهم" },
+                    { ref: "TR-8921", depart: "الرباط أكدال", arrivee: "مراكش", date: "20 ديسمبر 2026", heure: "14:15", train: "الأطلس", classe: "الدرجة الثانية", prix: "145 درهم" }
                 ],
                 modals: {
                     reservations: `<div class="modal-simple"><h3>حجوزاتك</h3><p>أدخل رقم الملف وبريدك الإلكتروني لعرض تذاكر القطار الخاصة بك.</p><form onsubmit="afficherReservations(event)"><input type="text" id="resRef" class="input-auth" placeholder="مرجع الحجز (مثال: TR-4589)" required><input type="email" id="resEmail" class="input-auth" placeholder="البريد الإلكتروني المستخدم" required><button type="submit" class="btn-corail">البحث عن حجزي</button></form><p class="legal-text">هل لديك حساب في ترانو؟ <a href="#" onclick="event.preventDefault(); ouvrirModal('login');">سجل الدخول هنا</a> لعرض جميع رحلاتك.</p></div>`,
@@ -1161,8 +1243,8 @@
                     apple: `<div class="modal-simple"><button type="button" class="btn-retour" onclick="ouvrirModal('login')">&rarr; رجوع</button><h3>حساب Apple</h3><p>استخدم حساب Apple الخاص بك لتسجيل الدخول إلى ترانو.</p><form onsubmit="event.preventDefault(); ouvrirModal('succes');"><input type="email" class="input-auth" placeholder="البريد الإلكتروني أو معرف Apple" required><button type="submit" class="btn-social btn-apple">متابعة</button></form></div>`,
                     succes: `<div class="modal-simple"><h3>تم تسجيل الدخول بنجاح !</h3><p>تم تفعيل خصم <strong>100 درهم</strong> على حسابك في ترانو.</p><button type="button" class="btn-corail" onclick="overlay.style.display='none'; currentModalKey=null;">الاستفادة من عرضي</button></div>`,
                     modalites: `<div class="modal-simple" style="text-align: right; max-height: 70vh; overflow-y: auto;"><button type="button" class="btn-retour" onclick="ouvrirModal('promo')">&rarr; رجوع</button><h3>شروط وأحكام عروض ترانو</h3><p><small>آخر تحديث: ديسمبر 2026</small></p><p>تُعد خصومات ترانو الترويجية صالحة لأي حجز تذكرة قطار يتم قبل انتهاء العد التنازلي الموضح.</p><p><strong>1. شروط الأهلية:</strong> العرض مخصص للمستخدمين الذين ينشئون حساباً صالحاً على منصة ترانو.</p><p><strong>2. الاستخدام:</strong> يُطبق الخصم تلقائياً عند الدفع ولا يمكن جمعه مع عروض ترويجية أخرى جارية.</p></div>`,
-                    conditions: `<div class="modal-simple" style="text-align: right; max-height: 70vh; overflow-y: auto;"><button type="button" class="btn-retour" onclick="ouvrirModal('login')">&larr; رجوع</button><h3>شروط الاستخدام</h3><p><small>آخر تحديث: ديسمبر 2026</small></p><p>بإنشاء حساب على ترانو، فإنك توافق على تقديم معلومات دقيقة واستخدام المنصة وفقاً للقوانين المعمول بها.</p><p><strong>1. الحجوزات:</strong> تسهل ترانو الحجز عبر الإنترنت لرحلات القطار الخاصة بك في المغرب.</p><p><strong>2. حساب المستخدم:</strong> أنت مسؤول عن الحفاظ على سرية بيانات تسجيل الدخول الخاصة بك.</p></div>`,
-                    confidentialite: `<div class="modal-simple" style="text-align: right; max-height: 70vh; overflow-y: auto;"><button type="button" class="btn-retour" onclick="ouvrirModal('login')">&larr; رجوع</button><h3>سياسة الخصوصية</h3><p><small>آخر تحديث: ديسمبر 2026</small></p><p>يتم جمع بياناتك الشخصية (البريد الإلكتروني، سجل الحجوزات) فقط لإدارة حسابك وتفعيل خصومات ترانو الخاصة بك.</p><p><strong>حماية البيانات:</strong> لا يتم بيع معلوماتك أبداً لأطراف ثالثة ويمكنك طلب حذفها في أي وقت.</p></div>`
+                    conditions: `<div class="modal-simple" style="text-align: right; max-height: 70vh; overflow-y: auto;"><button type="button" class="btn-retour" onclick="ouvrirModal('login')">&rarr; رجوع</button><h3>شروط الاستخدام</h3><p><small>آخر تحديث: ديسمبر 2026</small></p><p>بإنشاء حساب على ترانو، فإنك توافق على تقديم معلومات دقيقة واستخدام المنصة وفقاً للقوانين المعمول بها.</p><p><strong>1. الحجوزات:</strong> تسهل ترانو الحجز عبر الإنترنت لرحلات القطار الخاصة بك في المغرب.</p><p><strong>2. حساب المستخدم:</strong> أنت مسؤول عن الحفاظ على سرية بيانات تسجيل الدخول الخاصة بك.</p></div>`,
+                    confidentialite: `<div class="modal-simple" style="text-align: right; max-height: 70vh; overflow-y: auto;"><button type="button" class="btn-retour" onclick="ouvrirModal('login')">&rarr; رجوع</button><h3>سياسة الخصوصية</h3><p><small>آخر تحديث: ديسمبر 2026</small></p><p>يتم جمع بياناتك الشخصية (البريد الإلكتروني، سجل الحجوزات) فقط لإدارة حسابك وتفعيل خصومات ترانو الخاصة بك.</p><p><strong>حماية البيانات:</strong> لا يتم بيع معلوماتك أبداً لأطراف ثالثة ويمكنك طلب حذفها في أي وقت.</p></div>`
                 }
             }
         };
@@ -1182,23 +1264,16 @@
             overlay.style.display = 'flex';
         }
 
-       function translateTicketField(val, lang) {
+        function translateTicketField(val, lang) {
             if (!val) return "";
             const map = {
                 en: {
-                    "Casablanca": "Casablanca",
-                    "Casa-Voyageurs": "Casa-Voyageurs",
                     "Marrakech": "Marrakesh",
                     "Tanger-Ville": "Tangier-Ville",
                     "Tanger": "Tangier",
-                    "Rabat-Agdal": "Rabat-Agdal",
-                    "Rabat": "Rabat",
                     "Fès": "Fez",
                     "Kénitra": "Kenitra",
                     "Meknès": "Meknes",
-                    "Oujda": "Oujda",
-                    "Al Boraq": "Al Boraq",
-                    "Al Atlas": "Al Atlas",
                     "Train Navette Rapide": "Rapid Shuttle Train",
                     "1ère classe": "1st class",
                     "2ème classe": "2nd class",
@@ -1313,19 +1388,20 @@
                 <div class="modal-simple" style="width: 580px;">
                     <button type="button" class="btn-retour" onclick="ouvrirModal('reservations')">${dict.res_new_search}</button>
                     <h3>${dict.res_booked_title}</h3>
-                    <p style="font-size: 14px; margin-top: 4px;">${dict.res_account} <strong>${emailSaisi}</strong></p>
+                    <p style="font-size: 14px; margin-top: 4px;">${dict.res_account} <strong id="emailAffiche"></strong></p>
                     <div class="ticket-list">
                         ${cartesHTML}
                     </div>
                     <button type="button" class="btn-corail" style="margin-top: 18px;" onclick="overlay.style.display='none'; currentModalKey=null; lastSearchData=null;">${dict.res_close}</button>
                 </div>
             `;
+            document.getElementById('emailAffiche').textContent = emailSaisi;
         }
 
-           
         function afficherReservations(event) {
             event.preventDefault();
-            const refSaisie = document.getElementById('resRef').value.trim().toUpperCase();
+            // On garde seulement les lettres, chiffres et tirets dans la référence
+            const refSaisie = document.getElementById('resRef').value.trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
             const emailSaisi = document.getElementById('resEmail').value.trim();
             lastSearchData = { ref: refSaisie, email: emailSaisi };
             renderReservationsList(refSaisie, emailSaisi);
@@ -1397,41 +1473,6 @@
             });
         });
     </script>
-
-    <section id="app-section" class="app-section">
-        <div class="qr-card">
-            <h2>Trano</h2>
-            <p class="subtitle" data-i18n="qr_sub">Votre billet électronique</p>
-            <div class="qr-container">
-                <img src="index0.png" alt="QR Code" class="qr-image">
-                <div class="scan-line"></div>
-            </div>
-            <p class="scan-text" data-i18n="qr_scan">
-                Scannez votre QR Code
-            </p>
-        </div>
-
-        <div class="app-info">
-            <h1 data-i18n="app_title">Notre application gratuite</h1>
-            <p class="description" data-i18n="app_desc">
-                Découvrez Trano, votre solution simple
-                pour réserver et organiser vos voyages en train.
-            </p>
-            <ul class="features">
-                <li>▦ &nbsp; <span data-i18n="feat_1">Billets électroniques</span></li>
-                <li>◉ &nbsp; <span data-i18n="feat_2">Réservation facile</span></li>
-                <li>◷ &nbsp; <span data-i18n="feat_3">Info-trafic en temps réel</span></li>
-            </ul>
-            <div class="store-buttons">
-                <a href="https://www.apple.com/app-store/" target="_blank" class="store-btn">
-                     App Store
-                </a>
-                <a href="https://play.google.com/store" target="_blank" class="store-btn">
-                    ▶ Google Play
-                </a>
-            </div>
-        </div>
-    </section>
 </body>
 
 </html>
